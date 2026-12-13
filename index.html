@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal website template</title>
+<meta name="claude:search" content="A personal website template in a cozy pixel-art farm style: wooden plank headings, parchment panels and a pixel avatar beside a friendly introduction. A grey tabby pixel cat walks a dirt path under the navigation as you scroll, and sprouts bloom as sections are reached. Sections cover about me with an inventory of interests, what I'm doing this season, projects with figures, research, notes and contact.">
+<link rel="icon" href="cat-face.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#f7ecd0,#1a1f2e);
+  --ink:light-dark(#2b1d10,#efe6d0);
+  --mute:light-dark(#6b5643,#b9ad94);
+  --line:light-dark(#dcc596,#3a3a52);
+  --soft:light-dark(#fff8e6,#242a3c);
+  --hero:light-dark(#4a2f1b,#2a1d14);
+  --acc:light-dark(#c2452d,#ff8a5c);
+  --link:light-dark(#2f6b3a,#9be38f);
+  --wood:#8b5a2b;--woodd:#5e3a1a;--leaf:#5aa83c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:110px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--link);text-underline-offset:3px}
+h1,h2,h3{font-family:"IBM Plex Sans",system-ui,sans-serif;line-height:1.1;margin:0}
+h1,h2,.bar b{font-family:"Pixelify Sans","IBM Plex Sans",system-ui,sans-serif;font-weight:700}
+h2{display:inline-block;font-size:clamp(24px,3vw,32px);margin-bottom:26px;padding:8px 18px 10px;background:var(--wood);color:#fff3d6;border:3px solid var(--woodd);box-shadow:inset 0 3px 0 #a87142,0 4px 0 var(--woodd)}
+h3{font-size:19px;line-height:1.3;font-weight:600}
+canvas{max-width:100%}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(40px,6vw,80px)}
+.band+.band{border-top:1px solid var(--line)}
+.btn{font:500 15px/1 "IBM Plex Sans",sans-serif;min-height:44px;padding:0 16px;border-radius:4px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;text-decoration:none;border:0}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.px{image-rendering:pixelated;image-rendering:crisp-edges}
+.panel{background:var(--soft);border:3px solid var(--woodd);box-shadow:inset 0 0 0 3px var(--line),0 5px 0 var(--woodd)}
+
+/* header + dirt path */
+header{position:sticky;top:0;z-index:10;background:var(--soft);border-bottom:3px solid var(--woodd)}
+.bar{display:flex;align-items:center;gap:20px;height:56px}
+.bar b{font-size:20px;flex:none}
+.bar nav{display:flex;gap:4px;margin-left:auto}
+.bar nav a{flex:none;color:var(--ink);text-decoration:none;padding:12px 10px;border-radius:4px;font-size:15px}
+.bar nav a:hover{background:var(--bg)}
+.track{position:relative;height:42px}
+.track::before{content:"";position:absolute;left:0;right:0;bottom:1px;height:6px;background:#b98a56;border-top:2px solid #8b5a2b}
+.flag{position:absolute;bottom:7px;width:10px;height:18px}
+.flag::before{content:"";position:absolute;left:4px;bottom:0;width:2px;height:0;background:var(--leaf);transition:height .3s}
+.flag::after{content:"";position:absolute;left:1px;bottom:0;width:8px;height:3px;background:#7a5232;transition:all .3s}
+.flag.on::before{height:12px;box-shadow:-3px -5px 0 0 var(--leaf),3px -3px 0 0 var(--leaf)}
+.flag.on::after{left:2px;bottom:11px;width:6px;height:6px;background:var(--acc)}
+#walker{position:absolute;z-index:1;bottom:7px;left:0;width:44px;height:34px;transform:translateY(var(--y,0)) scaleX(var(--f,1))}
+
+/* hero */
+.hero{background:var(--hero);color:#f6ecd6;border-bottom:4px solid var(--woodd)}
+.hero .wrap>div{max-width:760px}
+.id{display:flex;gap:20px;align-items:center;margin-bottom:20px}
+.photo{flex:none;width:clamp(96px,11vw,128px);aspect-ratio:1;background:#f8d48f;border:4px solid var(--wood);box-shadow:0 0 0 3px var(--woodd);overflow:hidden}
+.photo img,.photo canvas{display:block;width:100%;height:100%;object-fit:cover}
+.hero h1{font-size:clamp(38px,4.8vw,54px);margin-bottom:6px;color:#fff3d6}
+.role{font-size:clamp(16px,1.6vw,18px);color:#ffd27a;margin:0}
+.hero p{max-width:60ch;margin:0 0 12px}
+.hero strong{color:#fff}
+.hero a{color:#b9f0a8}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 14px}
+.btn.main{background:#5aa83c;color:#fff;box-shadow:inset 0 -3px 0 #3d7a26,0 0 0 2px #2b4d1c}
+.btn.main:hover{background:#66b846}
+.btn.ghost{border:2px solid #c89b62;color:#f6ecd6;background:#ffffff0d}
+.btn.ghost:hover{background:#ffffff1f}
+.note{font-size:13px;color:#e0cfae;margin:0}
+
+/* about */
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
+.about p{max-width:64ch;margin:0 0 14px;font-size:17px}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:20px 0 0}
+.facts dt{font-weight:600}.facts dd{margin:0;color:var(--mute)}
+.inv h3{margin:0 0 12px}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.slot{padding:14px 8px 10px;text-align:center}
+.slot canvas{width:44px;height:44px;display:block;margin:0 auto 8px}
+.slot b{display:block;font-size:15px}
+.slot span{display:block;font-size:13px;color:var(--mute);line-height:1.35}
+
+/* this season */
+.now{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.now article{padding:18px}
+.now h3{font-size:15px;color:var(--acc);margin-bottom:6px}
+.now p{margin:0}
+
+/* figures */
+.fig{display:block;width:100%;aspect-ratio:8/5;background:#0f1424;border:3px solid var(--wood);box-shadow:0 0 0 2px var(--woodd)}
+figure{margin:0}
+figcaption{font-size:13px;color:var(--mute);margin-top:6px;line-height:1.45}
+
+/* projects */
+.projs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.proj{padding:16px 16px 20px;display:flex;flex-direction:column;gap:8px}
+.proj h3{margin-top:6px}
+.proj p{margin:0;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tags span{font-size:13px;padding:2px 8px;border-radius:99px;border:1px solid var(--line)}
+
+/* research */
+.lead{font-size:18px;max-width:70ch;margin:0 0 28px}
+.pub{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:24px;padding:20px 0;border-top:1px solid var(--line)}
+.pub .au{margin:6px 0 2px;color:var(--mute)}.pub .au strong{color:var(--ink);font-weight:600}
+.venue{margin:0;color:var(--mute);font-style:italic}
+.pl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pl a{min-height:36px;padding:0 12px;font-size:14px;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:4px;text-decoration:none;display:inline-flex;align-items:center}
+.pl a:hover{border-color:var(--mute)}
+
+/* notes */
+.posts{list-style:none;margin:0;padding:0}
+.posts li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.posts time{color:var(--mute);font:500 14px/1.6 "IBM Plex Mono",monospace}
+.posts a{font-weight:600;font-size:17px}
+.posts p{margin:2px 0 0;color:var(--mute)}
+
+/* contact */
+.contact{background:var(--hero);color:#f6ecd6;border-top:4px solid var(--woodd)}
+.contact h2{margin-bottom:14px}
+.contact .wrap{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:end;justify-content:space-between}
+.mail{font:500 clamp(18px,2.4vw,26px)/1.3 "IBM Plex Mono",monospace;overflow-wrap:anywhere}
+footer{padding:18px 0;color:var(--mute);font-size:14px}
+
+@media(max-width:900px){
+  .cols{grid-template-columns:minmax(0,1fr)}
+  .projs{grid-template-columns:minmax(0,1fr)}
+  .now{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bar nav{overflow-x:auto}
+}
+@media(max-width:600px){
+  .bar b{display:none}.bar nav{margin-left:0}
+  .pub{grid-template-columns:minmax(0,1fr);gap:12px}
+  .posts li{grid-template-columns:minmax(0,1fr);gap:0}
+  .now{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="bar">
+      <b>Your Name</b>
+      <nav aria-label="Sections">
+        <a href="#about">About</a><a href="#now">Now</a><a href="#projects">Projects</a><a href="#research">Research</a><a href="#notes">Notes</a><a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="track" id="track" aria-hidden="true">
+      <img id="walker" class="px" src="cat.png" alt="">
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <div class="id">
+        <div class="photo"><img class="px" src="avatar.png" alt="Pixel avatar: a character in a witch hat with long black hair and a purple and black outfit"></div>
+        <div>
+          <h1>Hi, I'm Your Name</h1>
+          <p class="role">Math &amp; CS student · I teach computers to see in 3D</p>
+        </div>
+      </div>
+      <p>Welcome to my little corner of the internet. I study <strong>mathematics and computer science</strong>, do research on <strong>3D computer vision</strong>, and spend the rest of my time on cozy games, long walks and too much coffee.</p>
+      <p>This is where I keep my projects, notes and whatever I'm into this season.</p>
+      <div class="links">
+        <a class="btn main" href="#projects">See my projects</a>
+        <a class="btn ghost" href="#">GitHub</a>
+        <a class="btn ghost" href="#notes">Notes</a>
+        <a class="btn ghost" href="#contact">Say hi</a>
+      </div>
+      <p class="note">Sample content throughout: replace names, links and entries with your own.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap cols">
+    <div class="about">
+      <h2>About me</h2>
+      <p>I grew up taking things apart to see how they worked, and somewhere along the way that turned into math and code. These days I'm most curious about how a single photo can tell us so much about the 3D world: where things are, how big they are, and what will happen if you push them.</p>
+      <p>Outside of school I like games where you slowly build something up, film photography, and learning songs badly on the guitar.</p>
+      <dl class="facts">
+        <dt>Studying</dt><dd>Mathematics &amp; Computer Science, Your University</dd>
+        <dt>Based in</dt><dd>Your City</dd>
+        <dt>Ask me about</dt><dd>depth estimation, linear algebra, good coffee spots</dd>
+      </dl>
+    </div>
+    <div class="inv">
+      <h3>Inventory</h3>
+      <div class="slots" id="slots"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="now">
+  <div class="wrap">
+    <h2>This season</h2>
+    <div class="now" id="nowList"></div>
+  </div>
+</section>
+
+<section class="band" id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <div class="projs" id="projs"></div>
+  </div>
+</section>
+
+<section class="band" id="research">
+  <div class="wrap">
+    <h2>Research</h2>
+    <p class="lead">I work on <strong>3D scene understanding</strong> with <a href="#">Your Lab</a>: combining depth estimation with simple physics so that a model's picture of a scene stays physically plausible.</p>
+    <div id="pubs"></div>
+  </div>
+</section>
+
+<section class="band" id="notes">
+  <div class="wrap">
+    <h2>Notes</h2>
+    <ul class="posts" id="posts"></ul>
+  </div>
+</section>
+
+<section class="contact band" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Say hi</h2>
+      <p style="margin:0 0 8px">Questions, ideas, or a game recommendation: my inbox is open.</p>
+      <div class="mail" id="mail">you@example.com</div>
+    </div>
+    <div class="links" style="margin:0">
+      <button class="btn main" id="copyMail" type="button">Copy email</button>
+      <a class="btn ghost" href="#">GitHub</a>
+      <a class="btn ghost" href="#">Instagram</a>
+      <a class="btn ghost" href="#">LinkedIn</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">Planted and tended by hand · last watered December 2026</div></footer>
+
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ================= content: edit here ================= */
+const slots = [
+  ['book', 'Reading', 'sci-fi & math books'],
+  ['game', 'Games', 'cozy builders'],
+  ['camera', 'Photos', '35mm film'],
+  ['note', 'Music', 'guitar, lo-fi'],
+  ['cup', 'Coffee', 'pour-over'],
+  ['sprout', 'Plants', 'keeping 3 alive']
+];
+const now = [
+  ['Working on', 'A tool that turns a phone video into a 3D model of my room.'],
+  ['Learning', 'Differential geometry, slowly, one chapter a week.'],
+  ['Reading', 'A sci-fi novel recommended by a friend.'],
+  ['Playing', 'A farming sim, of course.']
+];
+const projs = [
+  {fig:'cloud', cap:'Point cloud of my room, coloured by height.', title:'My room in 3D', text:'Phone video in, 3D point cloud out, using structure-from-motion and depth fusion.', tags:['COLMAP','Open3D'], link:'#'},
+  {fig:'depth', cap:'Photo (left) and predicted depth (right).', title:'Depth from one photo', text:'Playing with monocular depth models and comparing them on my own photos.', tags:['PyTorch'], link:'#'},
+  {fig:'calib', cap:'Detected checkerboard corners.', title:'Camera calibration helper', text:'A small script that calibrates a webcam and reports how good the calibration is.', tags:['OpenCV','NumPy'], link:'#'}
+];
+const pubs = [
+  {fig:'graph', cap:'Objects lifted into a 3D scene graph.', title:'Physically plausible 3D scene graphs from a single image', au:'<strong>Your Name</strong>, Coauthor One, Advisor Name', venue:'Preprint, 2026', links:[['Paper','#'],['Code','#']]},
+  {fig:'traj', cap:'Observed motion, fit and prediction (red).', title:'Predicting object motion by fitting physics to video', au:'Coauthor One, <strong>Your Name</strong>, Advisor Name', venue:'Workshop paper, 2025', links:[['Paper','#']]}
+];
+const posts = [
+  ['Nov 2026', 'How depth estimation works, explained with a photo of my desk', 'A gentle intro with pictures, no equations until the end.'],
+  ['Sep 2026', 'The linear algebra proofs I finally understood', 'Notes from a semester of honors linear algebra.'],
+  ['Jul 2026', 'Building this website', 'Pixel art, a walking farmer and a single HTML file.']
+];
+
+/* ================= render ================= */
+const fig = (name, cap) => `<figure><canvas class="px fig" data-f="${name}" width="80" height="50"></canvas><figcaption>${esc(cap)}</figcaption></figure>`;
+document.getElementById('slots').innerHTML = slots.map(([i,b,s]) => `<div class="slot panel"><canvas class="px ic" data-i="${i}" width="10" height="10"></canvas><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+document.getElementById('nowList').innerHTML = now.map(([h,p]) => `<article class="panel"><h3>${esc(h)}</h3><p>${esc(p)}</p></article>`).join('');
+document.getElementById('projs').innerHTML = projs.map(p => `<article class="proj panel">${fig(p.fig, p.cap)}<h3><a href="${esc(p.link)}">${esc(p.title)}</a></h3><p>${esc(p.text)}</p><div class="tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div></article>`).join('');
+document.getElementById('pubs').innerHTML = pubs.map(p => `<article class="pub">${fig(p.fig, p.cap)}<div><h3>${esc(p.title)}</h3><p class="au">${p.au}</p><p class="venue">${esc(p.venue)}</p><div class="pl">${p.links.map(([l,u]) => `<a href="${esc(u)}">${esc(l)}</a>`).join('')}</div></div></article>`).join('');
+document.getElementById('posts').innerHTML = posts.map(([d,t,s]) => `<li><time>${esc(d)}</time><div><a href="#">${esc(t)}</a><p>${esc(s)}</p></div></li>`).join('');
+
+document.getElementById('copyMail').addEventListener('click', e => {
+  navigator.clipboard.writeText(document.getElementById('mail').textContent).then(() => { e.target.textContent = 'Copied'; }, () => { e.target.textContent = 'Select the address to copy'; });
+});
+
+/* ================= pixel helpers ================= */
+function drawMap(ctx, map, pal, ox, oy) {
+  map.forEach((row, y) => { [...row].forEach((ch, x) => { if (pal[ch]) { ctx.fillStyle = pal[ch]; ctx.fillRect(ox + x, oy + y, 1, 1); } }); });
+}
+const icons = {
+  book:  ['.ooooooo..','.oaaaaaao.','.oaalllao.','.oaaaaaao.','.oaalllao.','.oaaaaaao.','.oaaaaaao.','.ooooooooo','.owwwwwwwo','..ooooooo.'],
+  game:  ['..........','..........','.oooooooo.','oaaaaaaaao','oalaaaaaao','olllaaawao','oalaaawaao','oaaoooaaao','.oo...oo..','..........'],
+  camera:['..........','...ooo....','.oooooooo.','oaaaooaaao','oaaowwoaao','oaaowwoaao','oaaaooaaao','oaaaaaaaao','.oooooooo.','..........'],
+  note:  ['....oooooo','....oaaaao','....o....o','....o....o','....o....o','..ooo..ooo','.oaao.oaao','.oaao.oaao','..oo...oo.','..........'],
+  cup:   ['..w.w.....','...w.w....','..........','oooooooo..','oaaaaaaoo.','oaaaaaao.o','oaaaaaao.o','oaaaaaaoo.','.oaaaao...','..oooo....'],
+  sprout:['.gg....gg.','gggg..gggg','.ggg..ggg.','...gggg...','....gg....','....gg....','.oooooooo.','.oaaaaaao.','..oaaaao..','..oooooo..']
+};
+function resolved(prop) { const el = document.createElement('i'); el.style.color = `var(${prop})`; document.body.appendChild(el); const c = getComputedStyle(el).color; el.remove(); return c; }
+function drawIcons() {
+  const pal = {o: resolved('--ink'), a: resolved('--acc'), l: '#ffd2cc', w: '#c9b48a', g: '#5aa83c'};
+  document.querySelectorAll('canvas.ic').forEach(c => { const x = c.getContext('2d'); x.clearRect(0,0,10,10); drawMap(x, icons[c.dataset.i], pal, 0, 0); });
+}
+
+/* ================= figures (80x50, pixel style) ================= */
+const magma = [[0,0,4],[59,15,112],[140,41,129],[222,73,104],[254,159,109],[252,253,191]];
+function cmap(t) {
+  t = Math.min(1, Math.max(0, t)) * (magma.length - 1);
+  const i = Math.min(magma.length - 2, Math.floor(t)), f = t - i, a = magma[i], b = magma[i + 1];
+  return `rgb(${a.map((v, k) => Math.round(v + (b[k] - v) * f)).join(',')})`;
+}
+function line(c, x0, y0, x1, y1, col, dash) {
+  c.fillStyle = col; let dx = Math.abs(x1 - x0), dy = -Math.abs(y1 - y0), sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1, e = dx + dy, n = 0;
+  for (;;) { if (!dash || (n++ % 4) < 2) c.fillRect(x0, y0, 1, 1); if (x0 === x1 && y0 === y1) break; const e2 = 2 * e; if (e2 >= dy) { e += dy; x0 += sx; } if (e2 <= dx) { e += dx; y0 += sy; } }
+}
+function rect(c, x, y, w, h, col) { line(c, x, y, x + w, y, col); line(c, x, y + h, x + w, y + h, col); line(c, x, y, x, y + h, col); line(c, x + w, y, x + w, y + h, col); }
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+const figs = {
+  depth(c) {
+    const spheres = [[0.7, -0.45, 3.4, 0.55, [217,58,46]], [-1.1, -0.65, 4.6, 0.35, [70,110,210]]];
+    for (let y = 0; y < 50; y++) for (let x = 0; x < 80; x++) {
+      const u = (x - 40) / 40, v = -(y - 25) / 40;
+      let t = 7, col = [200,195,182];
+      if (v < 0) { const tf = -1 / v; if (tf < t) { t = tf; col = [138,109,85]; } }
+      if (u !== 0) { const ts = 3 / Math.abs(u); if (ts < t) { t = ts; col = [176,170,156]; } }
+      for (const [sx, sy, sz, r, sc] of spheres) {
+        const b = u * sx + v * sy + sz, cc = sx * sx + sy * sy + sz * sz - r * r, a = u * u + v * v + 1, d = b * b - a * cc;
+        if (d > 0) { const ts = (b - Math.sqrt(d)) / a; if (ts < t) { t = ts; const nx = (u * ts - sx) / r, ny = (v * ts - sy) / r, sh = 0.45 + 0.55 * Math.max(0, -nx * 0.5 + ny * 0.7); col = sc.map(k => Math.round(k * sh)); } }
+      }
+      c.fillStyle = x < 40 ? `rgb(${col.map(k => Math.round(k * (1.1 - t / 14))).join(',')})` : cmap(1 - (t - 1.5) / 5.5);
+      c.fillRect(x, y, 1, 1);
+    }
+    c.fillStyle = '#ffffff'; c.fillRect(40, 0, 1, 50);
+  },
+  graph(c) {
+    c.fillStyle = '#0f1424'; c.fillRect(0, 0, 80, 50);
+    line(c, 6, 40, 74, 40, '#2f3a66'); line(c, 6, 40, 16, 30, '#2f3a66'); line(c, 74, 40, 64, 30, '#2f3a66'); line(c, 16, 30, 64, 30, '#2f3a66');
+    const objs = [[30, 24, 22, 12, '#ffb35c'], [20, 18, 7, 15, '#7fd69b'], [55, 16, 8, 18, '#8fb0ff'], [36, 19, 5, 5, '#ff6a5c'], [8, 26, 8, 10, '#d59cff']];
+    const cen = objs.map(([x, y, w, h]) => [Math.round(x + w / 2), Math.round(y + h / 2)]);
+    [[0, 1], [0, 2], [0, 3], [1, 4], [2, 3]].forEach(([a, b]) => line(c, cen[a][0], cen[a][1], cen[b][0], cen[b][1], '#5a6690', true));
+    objs.forEach(([x, y, w, h, col]) => rect(c, x, y, w, h, col));
+    cen.forEach(([x, y], i) => { c.fillStyle = objs[i][4]; c.fillRect(x - 1, y - 1, 3, 3); });
+  },
+  traj(c) {
+    c.fillStyle = '#0f1424'; c.fillRect(0, 0, 80, 50);
+    line(c, 6, 44, 76, 44, '#3a4675'); line(c, 6, 4, 6, 44, '#3a4675');
+    const f = x => Math.round(44 - (34 - 0.03 * (x - 26) ** 2));
+    let py = f(8);
+    for (let x = 8; x < 76; x++) { const y = Math.min(44, f(x)); if (x > 8) line(c, x - 1, py, x, y, x < 44 ? '#e6e9f5' : '#ff6a5c', x >= 44); py = y; }
+    seed = 3; for (let x = 10; x < 44; x += 5) { const y = f(x) + Math.round(rnd() * 3 - 1.5); c.fillStyle = '#8fb0ff'; c.fillRect(x - 1, y - 1, 3, 3); }
+    line(c, 44, 6, 44, 43, '#3a4675', true);
+  },
+  calib(c) {
+    c.fillStyle = '#0f1424'; c.fillRect(0, 0, 80, 50);
+    const ox = 14, oy = 6, ax = [7, 1.6], ay = [2.2, 5.2], det = ax[0] * ay[1] - ay[0] * ax[1];
+    for (let y = 0; y < 50; y++) for (let x = 0; x < 80; x++) {
+      const dx = x - ox, dy = y - oy, i = (dx * ay[1] - dy * ay[0]) / det, j = (dy * ax[0] - dx * ax[1]) / det;
+      if (i >= 0 && i < 7 && j >= 0 && j < 6) { c.fillStyle = (Math.floor(i) + Math.floor(j)) % 2 ? '#1b1f2e' : '#e9e6dc'; c.fillRect(x, y, 1, 1); }
+    }
+    for (let i = 1; i < 7; i++) for (let j = 1; j < 6; j++) {
+      const x = Math.round(ox + i * ax[0] + j * ay[0]), y = Math.round(oy + i * ax[1] + j * ay[1]);
+      c.fillStyle = '#ff3b2f'; c.fillRect(x - 1, y, 3, 1); c.fillRect(x, y - 1, 1, 3);
+    }
+  },
+  cloud(c) {
+    c.fillStyle = '#0f1424'; c.fillRect(0, 0, 80, 50);
+    seed = 11; const pts = [];
+    for (let k = 0; k < 900; k++) pts.push([rnd() * 4 - 2, 0, rnd() * 4 - 2]);
+    for (let k = 0; k < 500; k++) { const f = Math.floor(rnd() * 3), a = rnd(), b = rnd(); pts.push(f === 0 ? [-1.4 + a * 1.2, b * 0.9, -0.6] : f === 1 ? [-1.4 + a * 1.2, 0.9, -0.6 + b * 0.9] : [-0.2, a * 0.9, -0.6 + b * 0.9]); }
+    for (let k = 0; k < 500; k++) { const th = rnd() * 6.283, ph = Math.acos(2 * rnd() - 1); pts.push([0.9 + 0.5 * Math.sin(ph) * Math.cos(th), 0.5 + 0.5 * Math.cos(ph), 0.6 + 0.5 * Math.sin(ph) * Math.sin(th)]); }
+    for (let k = 0; k < 300; k++) pts.push([rnd() * 4 - 2, rnd() * 1.8, -2]);
+    const ry = 0.6, rx = 0.45, cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx);
+    pts.map(([x, y, z]) => { const x1 = x * cy + z * sy, z1 = -x * sy + z * cy, y1 = y * cx - z1 * sx, z2 = y * sx + z1 * cx; return [x1, y1, z2, y]; })
+      .sort((a, b) => a[2] - b[2])
+      .forEach(([x, y, , h]) => { c.fillStyle = cmap(0.15 + h / 2.2); c.fillRect(Math.round(40 + x * 13), Math.round(32 - y * 13), 1, 1); });
+  }
+};
+document.querySelectorAll('canvas.fig').forEach(cv => figs[cv.dataset.f](cv.getContext('2d')));
+
+/* ================= walking path ================= */
+const track = document.getElementById('track'), walker = document.getElementById('walker');
+const ids = ['about', 'now', 'projects', 'research', 'notes', 'contact'];
+let flags = [];
+function layoutFlags() {
+  track.querySelectorAll('.flag').forEach(f => f.remove());
+  const max = document.documentElement.scrollHeight - innerHeight;
+  flags = ids.map(id => {
+    const sec = document.getElementById(id);
+    const p = max > 0 ? Math.min(1, Math.max(0, (sec.offsetTop - 110) / max)) : 0;
+    const f = document.createElement('span'); f.className = 'flag'; track.appendChild(f);
+    return {p, f};
+  });
+  place();
+}
+let frame = 0, lastY = scrollY, acc = 0, idleT = null;
+function drawWalker(f) { walker.style.setProperty('--y', f === 1 ? '-2px' : '0px'); }
+function place() {
+  const w = track.clientWidth - 44, max = document.documentElement.scrollHeight - innerHeight;
+  const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+  walker.style.left = (p * w) + 'px';
+  flags.forEach(({p: fp, f}) => { f.style.left = (fp * w + 18) + 'px'; f.classList.toggle('on', p >= fp - 0.002); });
+}
+addEventListener('scroll', () => {
+  const dy = scrollY - lastY; lastY = scrollY;
+  if (dy) walker.style.setProperty('--f', dy < 0 ? '-1' : '1');
+  if (!reduce) {
+    acc += Math.abs(dy);
+    if (acc > 14) { acc = 0; frame = frame === 1 ? 2 : 1; drawWalker(frame); }
+    clearTimeout(idleT); idleT = setTimeout(() => drawWalker(0), 160);
+  }
+  place();
+}, {passive: true});
+const ro = new ResizeObserver(layoutFlags); ro.observe(document.body);
+drawWalker(0);
+layoutFlags();
+
+/* ================= theme-aware icons ================= */
+drawIcons();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawIcons);
+const mo = new MutationObserver(drawIcons); mo.observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+}
+</script>
+</body>
+</html>
