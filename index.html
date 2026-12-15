@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Personal website template</title>
-<meta name="claude:search" content="A personal website template in a cozy pixel-art farm style: wooden plank headings, parchment panels and a pixel avatar beside a friendly introduction. A grey tabby pixel cat walks a dirt path under the navigation as you scroll, and sprouts bloom as sections are reached. Sections cover about me with an inventory of interests, what I'm doing this season, projects with figures, research, notes and contact.">
+<title>Chenyun Ruan</title>
+<meta name="claude:search" content="A personal website in a cozy pixel-art style for an applied mathematics student: wooden plank headings, parchment panels, a pixel avatar and a pixel cat that walks a dirt path under the navigation as you scroll. Sections cover an introduction, a toolkit inventory, what they are doing this season, research with pixel figures, projects, writing and talks, and contact.">
 <link rel="icon" href="cat-face.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -56,21 +56,20 @@ header{position:sticky;top:0;z-index:10;background:var(--soft);border-bottom:3px
 
 /* hero */
 .hero{background:var(--hero);color:#f6ecd6;border-bottom:4px solid var(--woodd)}
-.hero .wrap>div{max-width:760px}
+.hero .wrap>div{max-width:780px}
 .id{display:flex;gap:20px;align-items:center;margin-bottom:20px}
 .photo{flex:none;width:clamp(96px,11vw,128px);aspect-ratio:1;background:#f8d48f;border:4px solid var(--wood);box-shadow:0 0 0 3px var(--woodd);overflow:hidden}
-.photo img,.photo canvas{display:block;width:100%;height:100%;object-fit:cover}
+.photo img{display:block;width:100%;height:100%;object-fit:cover}
 .hero h1{font-size:clamp(38px,4.8vw,54px);margin-bottom:6px;color:#fff3d6}
 .role{font-size:clamp(16px,1.6vw,18px);color:#ffd27a;margin:0}
-.hero p{max-width:60ch;margin:0 0 12px}
+.hero p{max-width:64ch;margin:0 0 12px}
 .hero strong{color:#fff}
 .hero a{color:#b9f0a8}
-.links{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 14px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
 .btn.main{background:#5aa83c;color:#fff;box-shadow:inset 0 -3px 0 #3d7a26,0 0 0 2px #2b4d1c}
 .btn.main:hover{background:#66b846}
 .btn.ghost{border:2px solid #c89b62;color:#f6ecd6;background:#ffffff0d}
 .btn.ghost:hover{background:#ffffff1f}
-.note{font-size:13px;color:#e0cfae;margin:0}
 
 /* about */
 .cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
@@ -95,28 +94,27 @@ header{position:sticky;top:0;z-index:10;background:var(--soft);border-bottom:3px
 figure{margin:0}
 figcaption{font-size:13px;color:var(--mute);margin-top:6px;line-height:1.45}
 
+/* research */
+.lead{font-size:18px;max-width:70ch;margin:0 0 28px}
+.res{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:28px;padding:24px 0;border-top:1px solid var(--line)}
+.res .meta{margin:6px 0 10px;color:var(--mute)}
+.res ul{margin:0;padding-left:18px;max-width:72ch}.res li{margin-bottom:6px}
+.badge{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:2px;background:var(--acc);color:#fff;margin-left:6px;vertical-align:2px}
+
 /* projects */
-.projs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.projs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
 .proj{padding:16px 16px 20px;display:flex;flex-direction:column;gap:8px}
 .proj h3{margin-top:6px}
-.proj p{margin:0;color:var(--mute)}
+.proj .when{font:500 14px/1.4 "IBM Plex Mono",monospace;color:var(--mute)}
+.proj p{margin:0}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
 .tags span{font-size:13px;padding:2px 8px;border-radius:99px;border:1px solid var(--line)}
 
-/* research */
-.lead{font-size:18px;max-width:70ch;margin:0 0 28px}
-.pub{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:24px;padding:20px 0;border-top:1px solid var(--line)}
-.pub .au{margin:6px 0 2px;color:var(--mute)}.pub .au strong{color:var(--ink);font-weight:600}
-.venue{margin:0;color:var(--mute);font-style:italic}
-.pl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.pl a{min-height:36px;padding:0 12px;font-size:14px;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:4px;text-decoration:none;display:inline-flex;align-items:center}
-.pl a:hover{border-color:var(--mute)}
-
-/* notes */
+/* writing */
 .posts{list-style:none;margin:0;padding:0}
-.posts li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.posts li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
 .posts time{color:var(--mute);font:500 14px/1.6 "IBM Plex Mono",monospace}
-.posts a{font-weight:600;font-size:17px}
+.posts b{font-size:17px}
 .posts p{margin:2px 0 0;color:var(--mute)}
 
 /* contact */
@@ -128,13 +126,12 @@ footer{padding:18px 0;color:var(--mute);font-size:14px}
 
 @media(max-width:900px){
   .cols{grid-template-columns:minmax(0,1fr)}
-  .projs{grid-template-columns:minmax(0,1fr)}
   .now{grid-template-columns:repeat(2,minmax(0,1fr))}
   .bar nav{overflow-x:auto}
 }
 @media(max-width:600px){
   .bar b{display:none}.bar nav{margin-left:0}
-  .pub{grid-template-columns:minmax(0,1fr);gap:12px}
+  .res{grid-template-columns:minmax(0,1fr);gap:12px}
   .posts li{grid-template-columns:minmax(0,1fr);gap:0}
   .now{grid-template-columns:minmax(0,1fr)}
 }
@@ -146,9 +143,9 @@ footer{padding:18px 0;color:var(--mute);font-size:14px}
 <header>
   <div class="wrap">
     <div class="bar">
-      <b>Your Name</b>
+      <b>Chenyun Ruan</b>
       <nav aria-label="Sections">
-        <a href="#about">About</a><a href="#now">Now</a><a href="#projects">Projects</a><a href="#research">Research</a><a href="#notes">Notes</a><a href="#contact">Contact</a>
+        <a href="#about">About</a><a href="#now">Now</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#writing">Writing</a><a href="#contact">Contact</a>
       </nav>
     </div>
     <div class="track" id="track" aria-hidden="true">
@@ -164,19 +161,18 @@ footer{padding:18px 0;color:var(--mute);font-size:14px}
       <div class="id">
         <div class="photo"><img class="px" src="avatar.png" alt="Pixel avatar: a character in a witch hat with long black hair and a purple and black outfit"></div>
         <div>
-          <h1>Hi, I'm Your Name</h1>
-          <p class="role">Math &amp; CS student · I teach computers to see in 3D</p>
+          <h1>Hi, I'm Chenyun</h1>
+          <p class="role">Applied Math @ UCLA · visual computing &amp; computational fabrication</p>
         </div>
       </div>
-      <p>Welcome to my little corner of the internet. I study <strong>mathematics and computer science</strong>, do research on <strong>3D computer vision</strong>, and spend the rest of my time on cozy games, long walks and too much coffee.</p>
-      <p>This is where I keep my projects, notes and whatever I'm into this season.</p>
+      <p>I'm an undergraduate in <strong>Applied Mathematics</strong> (specialization in computing) at UCLA. I like problems where <strong>discrete structures</strong> meet <strong>continuous physical processes</strong>, with optimization tying them together.</p>
+      <p>Right now that means working out what happens to bead art when you iron it, at the <a href="#research">AIVC Lab</a>.</p>
       <div class="links">
-        <a class="btn main" href="#projects">See my projects</a>
-        <a class="btn ghost" href="#">GitHub</a>
-        <a class="btn ghost" href="#notes">Notes</a>
+        <a class="btn main" href="#research">See my research</a>
+        <a class="btn ghost" href="https://github.com/Rachel-R-CY">GitHub</a>
+        <a class="btn ghost" href="#projects">Projects</a>
         <a class="btn ghost" href="#contact">Say hi</a>
       </div>
-      <p class="note">Sample content throughout: replace names, links and entries with your own.</p>
     </div>
   </div>
 </section>
@@ -185,16 +181,18 @@ footer{padding:18px 0;color:var(--mute);font-size:14px}
   <div class="wrap cols">
     <div class="about">
       <h2>About me</h2>
-      <p>I grew up taking things apart to see how they worked, and somewhere along the way that turned into math and code. These days I'm most curious about how a single photo can tell us so much about the 3D world: where things are, how big they are, and what will happen if you push them.</p>
-      <p>Outside of school I like games where you slowly build something up, film photography, and learning songs badly on the guitar.</p>
+      <p>I started out in Applied &amp; Computational Mathematics and Computer Science at UC Irvine, then transferred to UCLA in fall 2026.</p>
+      <p>Along the way I've worked on data-driven modeling (urban heat from NASA satellite data), optimal control (from Pontryagin's principle to how neural networks are trained), and now computational fabrication. The common thread: using mathematical frameworks and computation to say something concrete about the physical world.</p>
       <dl class="facts">
-        <dt>Studying</dt><dd>Mathematics &amp; Computer Science, Your University</dd>
-        <dt>Based in</dt><dd>Your City</dd>
-        <dt>Ask me about</dt><dd>depth estimation, linear algebra, good coffee spots</dd>
+        <dt>Studying</dt><dd>B.S. Applied Mathematics, specialization in Computing, UCLA</dd>
+        <dt>Before</dt><dd>UC Irvine, Applied &amp; Computational Math and CS · GPA 3.95 · Dean's Honor List every quarter</dd>
+        <dt>Award</dt><dd>1st place of 35 teams, AWS Cloud Hacks Hackathon 2025</dd>
+        <dt>Based in</dt><dd>Los Angeles</dd>
+        <dt>Languages</dt><dd>English, Chinese (native)</dd>
       </dl>
     </div>
     <div class="inv">
-      <h3>Inventory</h3>
+      <h3>Toolkit</h3>
       <div class="slots" id="slots"></div>
     </div>
   </div>
@@ -207,6 +205,14 @@ footer{padding:18px 0;color:var(--mute);font-size:14px}
   </div>
 </section>
 
+<section class="band" id="research">
+  <div class="wrap">
+    <h2>Research</h2>
+    <p class="lead">I'm interested in <strong>visual computing</strong> and <strong>computational fabrication</strong>, especially problems that combine discrete structures, continuous physical processes and optimization.</p>
+    <div id="resList"></div>
+  </div>
+</section>
+
 <section class="band" id="projects">
   <div class="wrap">
     <h2>Projects</h2>
@@ -214,17 +220,9 @@ footer{padding:18px 0;color:var(--mute);font-size:14px}
   </div>
 </section>
 
-<section class="band" id="research">
+<section class="band" id="writing">
   <div class="wrap">
-    <h2>Research</h2>
-    <p class="lead">I work on <strong>3D scene understanding</strong> with <a href="#">Your Lab</a>: combining depth estimation with simple physics so that a model's picture of a scene stays physically plausible.</p>
-    <div id="pubs"></div>
-  </div>
-</section>
-
-<section class="band" id="notes">
-  <div class="wrap">
-    <h2>Notes</h2>
+    <h2>Writing &amp; talks</h2>
     <ul class="posts" id="posts"></ul>
   </div>
 </section>
@@ -233,20 +231,18 @@ footer{padding:18px 0;color:var(--mute);font-size:14px}
   <div class="wrap">
     <div>
       <h2>Say hi</h2>
-      <p style="margin:0 0 8px">Questions, ideas, or a game recommendation: my inbox is open.</p>
-      <div class="mail" id="mail">you@example.com</div>
+      <p style="margin:0 0 8px">Questions about research, beads, math or anything else: my inbox is open.</p>
+      <div class="mail" id="mail">rachelruancy@ucla.edu</div>
     </div>
     <div class="links" style="margin:0">
       <button class="btn main" id="copyMail" type="button">Copy email</button>
-      <a class="btn ghost" href="#">GitHub</a>
-      <a class="btn ghost" href="#">Instagram</a>
-      <a class="btn ghost" href="#">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/Rachel-R-CY">GitHub</a>
     </div>
   </div>
 </section>
 </main>
 
-<footer><div class="wrap">Planted and tended by hand · last watered December 2026</div></footer>
+<footer><div class="wrap">Chenyun Ruan · planted and tended by hand · last watered December 2026</div></footer>
 
 <script>
 {
@@ -255,57 +251,75 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 
 /* ================= content: edit here ================= */
 const slots = [
-  ['book', 'Reading', 'sci-fi & math books'],
-  ['game', 'Games', 'cozy builders'],
-  ['camera', 'Photos', '35mm film'],
-  ['note', 'Music', 'guitar, lo-fi'],
-  ['cup', 'Coffee', 'pour-over'],
-  ['sprout', 'Plants', 'keeping 3 alive']
+  ['code', 'Python · C++', 'main languages'],
+  ['chart', 'MATLAB', 'numerics'],
+  ['grid', 'pandas · NumPy', 'regression, random forest'],
+  ['branch', 'Git · Docker', 'GitHub, GitLab'],
+  ['book', 'Math', 'optimal control, analysis, probability'],
+  ['bubble', 'Languages', 'English, Chinese']
 ];
 const now = [
-  ['Working on', 'A tool that turns a phone video into a 3D model of my room.'],
-  ['Learning', 'Differential geometry, slowly, one chapter a week.'],
-  ['Reading', 'A sci-fi novel recommended by a friend.'],
-  ['Playing', 'A farming sim, of course.']
+  ['Researching', 'PixelMelt: how ironing changes the look and structure of fuse-bead art.'],
+  ['Reading', "Advanced Mathematics, in a directed reading with Prof. Patrick Guidotti."],
+  ['Studying', 'Optimization, applied numerical methods, real & complex analysis, algorithms.'],
+  ['Building', 'Lumen, an AI-powered stock analysis platform.']
+];
+const research = [
+  {fig:'beads', cap:'Separate beads (left) and the same design after ironing (right).',
+   title:'PixelMelt: optimizing discrete bead layouts for thermal fusion', badge:'Ongoing',
+   meta:'AIVC Lab, UCLA · Advisor: Prof. Chenfanfu Jiang · Oct 2026 – now',
+   pts:['Investigating how thermal fusion (ironing) affects the appearance and structural integrity of fuse-bead artwork, toward fabrication-aware bead layout optimization.',
+        'Proposed a multi-stage framework combining thermal fusion modeling, graph-based structural analysis and Bayesian optimization to jointly optimize bead layouts and ironing parameters.',
+        'Benchmarked 12 bead-pattern generation methods (web tools and research models including SD-πXL) and found that existing methods ignore post-ironing appearance and structure.',
+        'Designing calibration experiments for geometric deformation, color bleeding and bond strength under different ironing conditions.']},
+  {fig:'traj', cap:'Estimating physical quantities from motion in video.',
+   title:'QuantiPhy: physical quantities from video', badge:'Exploratory',
+   meta:'AIVC Lab, UCLA',
+   pts:['Analyzed failure cases of a VLM pipeline that estimates physical quantities from videos.',
+        'Prototyped rule-based fixes that raised accuracy (MRA) on a 20-question dev set from 0.305 to 0.395.']},
+  {fig:'heat', cap:'Land surface temperature, with cooler tree-covered areas.',
+   title:'Extreme heat analysis with NASA ECOSTRESS data', badge:'',
+   meta:'E3 Environmental Health Lab, UC Irvine · Advisor: Prof. Jun Wu · Mar – Sep 2025',
+   pts:['Investigated drivers of land surface temperature across 518 census tracts in Riverside County during the 2020 extreme heat event, using NASA ECOSTRESS thermal imagery.',
+        'Led Local Climate Zone classification of all tracts from land cover, tree canopy and building footprint data.',
+        'Built linear regression, random forest and GAM models in Python; tree canopy was the strongest cooling factor.']}
 ];
 const projs = [
-  {fig:'cloud', cap:'Point cloud of my room, coloured by height.', title:'My room in 3D', text:'Phone video in, 3D point cloud out, using structure-from-motion and depth fusion.', tags:['COLMAP','Open3D'], link:'#'},
-  {fig:'depth', cap:'Photo (left) and predicted depth (right).', title:'Depth from one photo', text:'Playing with monocular depth models and comparing them on my own photos.', tags:['PyTorch'], link:'#'},
-  {fig:'calib', cap:'Detected checkerboard corners.', title:'Camera calibration helper', text:'A small script that calibrates a webcam and reports how good the calibration is.', tags:['OpenCV','NumPy'], link:'#'}
-];
-const pubs = [
-  {fig:'graph', cap:'Objects lifted into a 3D scene graph.', title:'Physically plausible 3D scene graphs from a single image', au:'<strong>Your Name</strong>, Coauthor One, Advisor Name', venue:'Preprint, 2026', links:[['Paper','#'],['Code','#']]},
-  {fig:'traj', cap:'Observed motion, fit and prediction (red).', title:'Predicting object motion by fitting physics to video', au:'Coauthor One, <strong>Your Name</strong>, Advisor Name', venue:'Workshop paper, 2025', links:[['Paper','#']]}
+  {fig:'stock', cap:'Price trend with buy and sell signals.', title:'Lumen: AI-powered stock analysis', when:'Feb 2026 – now',
+   text:'A full-stack web app with a multi-agent Python/Flask backend that combines news, prices, quantitative indicators and earnings into buy, hold or sell signals, using LLM sentiment analysis plus XGBoost and LSTM trend models.',
+   tags:['Python','Flask','Claude API','XGBoost','PyTorch'], link:'https://lumeninvest.up.railway.app/about', linkText:'Visit Lumen'},
+  {fig:'music', cap:'Detected emotion in, music out.', title:'Emotion-to-music recommender', when:'May 2025 · 1st place of 35 teams',
+   text:'Built at the AWS Cloud Hacks Hackathon: a recommendation system that maps emotion signals from a user’s face to personalized music, using Amazon Rekognition and AWS Lambda.',
+   tags:['AWS Rekognition','AWS Lambda'], link:'', linkText:''}
 ];
 const posts = [
-  ['Nov 2026', 'How depth estimation works, explained with a photo of my desk', 'A gentle intro with pictures, no equations until the end.'],
-  ['Sep 2026', 'The linear algebra proofs I finally understood', 'Notes from a semester of honors linear algebra.'],
-  ['Jul 2026', 'Building this website', 'Pixel art, a walking farmer and a single HTML file.']
+  ['Jun 2026', "Pontryagin's Maximum Principle and deep learning", 'Expository paper tracing the PMP from the calculus of variations to deep learning, viewing neural network training as a continuous-time optimal control problem (after Li, Chen, Tai & E, 2018).'],
+  ['Spring 2026', 'The general PMP and endpoint conditions', 'Directed Reading Program talk at UC Irvine, co-presented: calculus of variations, the Euler–Lagrange equation and the Hamiltonian formulation.']
 ];
 
 /* ================= render ================= */
 const fig = (name, cap) => `<figure><canvas class="px fig" data-f="${name}" width="80" height="50"></canvas><figcaption>${esc(cap)}</figcaption></figure>`;
 document.getElementById('slots').innerHTML = slots.map(([i,b,s]) => `<div class="slot panel"><canvas class="px ic" data-i="${i}" width="10" height="10"></canvas><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
 document.getElementById('nowList').innerHTML = now.map(([h,p]) => `<article class="panel"><h3>${esc(h)}</h3><p>${esc(p)}</p></article>`).join('');
-document.getElementById('projs').innerHTML = projs.map(p => `<article class="proj panel">${fig(p.fig, p.cap)}<h3><a href="${esc(p.link)}">${esc(p.title)}</a></h3><p>${esc(p.text)}</p><div class="tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div></article>`).join('');
-document.getElementById('pubs').innerHTML = pubs.map(p => `<article class="pub">${fig(p.fig, p.cap)}<div><h3>${esc(p.title)}</h3><p class="au">${p.au}</p><p class="venue">${esc(p.venue)}</p><div class="pl">${p.links.map(([l,u]) => `<a href="${esc(u)}">${esc(l)}</a>`).join('')}</div></div></article>`).join('');
-document.getElementById('posts').innerHTML = posts.map(([d,t,s]) => `<li><time>${esc(d)}</time><div><a href="#">${esc(t)}</a><p>${esc(s)}</p></div></li>`).join('');
+document.getElementById('resList').innerHTML = research.map(r => `<article class="res">${fig(r.fig, r.cap)}<div><h3>${esc(r.title)}${r.badge ? `<span class="badge">${esc(r.badge)}</span>` : ''}</h3><p class="meta">${esc(r.meta)}</p><ul>${r.pts.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div></article>`).join('');
+document.getElementById('projs').innerHTML = projs.map(p => `<article class="proj panel">${fig(p.fig, p.cap)}<h3>${esc(p.title)}</h3><span class="when">${esc(p.when)}</span><p>${esc(p.text)}</p>${p.link ? `<a href="${esc(p.link)}">${esc(p.linkText)}</a>` : ''}<div class="tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div></article>`).join('');
+document.getElementById('posts').innerHTML = posts.map(([d,t,s]) => `<li><time>${esc(d)}</time><div><b>${esc(t)}</b><p>${esc(s)}</p></div></li>`).join('');
 
 document.getElementById('copyMail').addEventListener('click', e => {
   navigator.clipboard.writeText(document.getElementById('mail').textContent).then(() => { e.target.textContent = 'Copied'; }, () => { e.target.textContent = 'Select the address to copy'; });
 });
 
-/* ================= pixel helpers ================= */
+/* ================= pixel icons ================= */
 function drawMap(ctx, map, pal, ox, oy) {
   map.forEach((row, y) => { [...row].forEach((ch, x) => { if (pal[ch]) { ctx.fillStyle = pal[ch]; ctx.fillRect(ox + x, oy + y, 1, 1); } }); });
 }
 const icons = {
+  code:  ['..........','..o....o..','.o....a.o.','o.....a..o','o....a...o','o...a....o','.o.a....o.','..o....o..','..........','..........'],
+  chart: ['o.........','o......aa.','o......aa.','o...aa.aa.','o...aa.aa.','o.aaaa.aa.','o.aaaa.aa.','o.aaaa.aa.','oooooooooo','..........'],
+  grid:  ['oooooooooo','oaaoaaoaao','oooooooooo','o..o..o..o','o..o..o..o','oooooooooo','o..o..o..o','o..o..o..o','oooooooooo','..........'],
+  branch:['.oo....oo.','.oo....oo.','..a....a..','..a...a...','..a..a....','..aaa.....','..a.......','..a.......','.oo.......','.oo.......'],
   book:  ['.ooooooo..','.oaaaaaao.','.oaalllao.','.oaaaaaao.','.oaalllao.','.oaaaaaao.','.oaaaaaao.','.ooooooooo','.owwwwwwwo','..ooooooo.'],
-  game:  ['..........','..........','.oooooooo.','oaaaaaaaao','oalaaaaaao','olllaaawao','oalaaawaao','oaaoooaaao','.oo...oo..','..........'],
-  camera:['..........','...ooo....','.oooooooo.','oaaaooaaao','oaaowwoaao','oaaowwoaao','oaaaooaaao','oaaaaaaaao','.oooooooo.','..........'],
-  note:  ['....oooooo','....oaaaao','....o....o','....o....o','....o....o','..ooo..ooo','.oaao.oaao','.oaao.oaao','..oo...oo.','..........'],
-  cup:   ['..w.w.....','...w.w....','..........','oooooooo..','oaaaaaaoo.','oaaaaaao.o','oaaaaaao.o','oaaaaaaoo.','.oaaaao...','..oooo....'],
-  sprout:['.gg....gg.','gggg..gggg','.ggg..ggg.','...gggg...','....gg....','....gg....','.oooooooo.','.oaaaaaao.','..oaaaao..','..oooooo..']
+  bubble:['..........','..........','.oooooooo.','owwwwwwwwo','owawawawwo','owwwwwwwwo','.oooooooo.','..oo......','..o.......','..........']
 };
 function resolved(prop) { const el = document.createElement('i'); el.style.color = `var(${prop})`; document.body.appendChild(el); const c = getComputedStyle(el).color; el.remove(); return c; }
 function drawIcons() {
@@ -314,44 +328,46 @@ function drawIcons() {
 }
 
 /* ================= figures (80x50, pixel style) ================= */
-const magma = [[0,0,4],[59,15,112],[140,41,129],[222,73,104],[254,159,109],[252,253,191]];
-function cmap(t) {
-  t = Math.min(1, Math.max(0, t)) * (magma.length - 1);
-  const i = Math.min(magma.length - 2, Math.floor(t)), f = t - i, a = magma[i], b = magma[i + 1];
-  return `rgb(${a.map((v, k) => Math.round(v + (b[k] - v) * f)).join(',')})`;
-}
 function line(c, x0, y0, x1, y1, col, dash) {
   c.fillStyle = col; let dx = Math.abs(x1 - x0), dy = -Math.abs(y1 - y0), sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1, e = dx + dy, n = 0;
   for (;;) { if (!dash || (n++ % 4) < 2) c.fillRect(x0, y0, 1, 1); if (x0 === x1 && y0 === y1) break; const e2 = 2 * e; if (e2 >= dy) { e += dy; x0 += sx; } if (e2 <= dx) { e += dx; y0 += sy; } }
 }
-function rect(c, x, y, w, h, col) { line(c, x, y, x + w, y, col); line(c, x, y + h, x + w, y + h, col); line(c, x, y, x, y + h, col); line(c, x + w, y, x + w, y + h, col); }
 let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const heatmap = [[40,70,160],[60,150,200],[120,200,140],[250,220,90],[245,140,60],[200,50,40]];
+function hcol(t) {
+  t = Math.min(1, Math.max(0, t)) * (heatmap.length - 1);
+  const i = Math.min(heatmap.length - 2, Math.floor(t)), f = t - i, a = heatmap[i], b = heatmap[i + 1];
+  return `rgb(${a.map((v, k) => Math.round(v + (b[k] - v) * f)).join(',')})`;
+}
 
 const figs = {
-  depth(c) {
-    const spheres = [[0.7, -0.45, 3.4, 0.55, [217,58,46]], [-1.1, -0.65, 4.6, 0.35, [70,110,210]]];
-    for (let y = 0; y < 50; y++) for (let x = 0; x < 80; x++) {
-      const u = (x - 40) / 40, v = -(y - 25) / 40;
-      let t = 7, col = [200,195,182];
-      if (v < 0) { const tf = -1 / v; if (tf < t) { t = tf; col = [138,109,85]; } }
-      if (u !== 0) { const ts = 3 / Math.abs(u); if (ts < t) { t = ts; col = [176,170,156]; } }
-      for (const [sx, sy, sz, r, sc] of spheres) {
-        const b = u * sx + v * sy + sz, cc = sx * sx + sy * sy + sz * sz - r * r, a = u * u + v * v + 1, d = b * b - a * cc;
-        if (d > 0) { const ts = (b - Math.sqrt(d)) / a; if (ts < t) { t = ts; const nx = (u * ts - sx) / r, ny = (v * ts - sy) / r, sh = 0.45 + 0.55 * Math.max(0, -nx * 0.5 + ny * 0.7); col = sc.map(k => Math.round(k * sh)); } }
+  beads(c) {
+    const art = ['................','..rrrr....rrrr..','.rpprrr..rrrrrr.','.rprrrrrrrrrrrr.','.rrrrrrrrrrrrrr.','..rrrrrrrrrrrr..','...rrrrrrrrrr...','.....rrrrrr.....','.......rr.......','................'];
+    const col = {r:'#e0453a', p:'#ff9a8a', '.':'#f2e6c8'}, dark = {r:'#a92f26', p:'#d9776a', '.':'#cfc2a2'};
+    c.fillStyle = '#2a2f40'; c.fillRect(0, 0, 80, 50);
+    art.forEach((row, j) => [...row].forEach((ch, i) => {
+      const x = i * 5, y = j * 5;
+      if (i < 8) {
+        c.fillStyle = col[ch]; c.fillRect(x + 1, y, 2, 1); c.fillRect(x, y + 1, 1, 2); c.fillRect(x + 3, y + 1, 1, 2);
+        c.fillStyle = dark[ch]; c.fillRect(x + 1, y + 3, 2, 1);
+      } else {
+        c.fillStyle = col[ch]; c.fillRect(x, y, 5, 5);
+        c.fillStyle = dark[ch]; c.fillRect(x + 2, y + 2, 1, 1);
       }
-      c.fillStyle = x < 40 ? `rgb(${col.map(k => Math.round(k * (1.1 - t / 14))).join(',')})` : cmap(1 - (t - 1.5) / 5.5);
-      c.fillRect(x, y, 1, 1);
-    }
+    }));
     c.fillStyle = '#ffffff'; c.fillRect(40, 0, 1, 50);
   },
-  graph(c) {
-    c.fillStyle = '#0f1424'; c.fillRect(0, 0, 80, 50);
-    line(c, 6, 40, 74, 40, '#2f3a66'); line(c, 6, 40, 16, 30, '#2f3a66'); line(c, 74, 40, 64, 30, '#2f3a66'); line(c, 16, 30, 64, 30, '#2f3a66');
-    const objs = [[30, 24, 22, 12, '#ffb35c'], [20, 18, 7, 15, '#7fd69b'], [55, 16, 8, 18, '#8fb0ff'], [36, 19, 5, 5, '#ff6a5c'], [8, 26, 8, 10, '#d59cff']];
-    const cen = objs.map(([x, y, w, h]) => [Math.round(x + w / 2), Math.round(y + h / 2)]);
-    [[0, 1], [0, 2], [0, 3], [1, 4], [2, 3]].forEach(([a, b]) => line(c, cen[a][0], cen[a][1], cen[b][0], cen[b][1], '#5a6690', true));
-    objs.forEach(([x, y, w, h, col]) => rect(c, x, y, w, h, col));
-    cen.forEach(([x, y], i) => { c.fillStyle = objs[i][4]; c.fillRect(x - 1, y - 1, 3, 3); });
+  heat(c) {
+    seed = 5; const blobs = Array.from({length: 7}, () => [rnd() * 80, rnd() * 50, 6 + rnd() * 8]);
+    const cells = Array.from({length: 26}, () => [rnd() * 80, rnd() * 50]);
+    for (let y = 0; y < 50; y += 2) for (let x = 0; x < 80; x += 2) {
+      let best = 0, bd = 1e9; cells.forEach(([cx, cy], k) => { const d = (x - cx) ** 2 + (y - cy) ** 2; if (d < bd) { bd = d; best = k; } });
+      const [cx, cy] = cells[best];
+      let v = 0.55 + 0.35 * (cx / 80) - 0.15 * (cy / 50);
+      blobs.forEach(([bx, by, r]) => { v -= 0.45 * Math.exp(-((cx - bx) ** 2 + (cy - by) ** 2) / (r * r)); });
+      c.fillStyle = hcol(v); c.fillRect(x, y, 2, 2);
+    }
+    blobs.forEach(([bx, by]) => { c.fillStyle = '#2f7a35'; c.fillRect(Math.round(bx) - 1, Math.round(by) - 1, 3, 2); c.fillStyle = '#4caf50'; c.fillRect(Math.round(bx), Math.round(by) - 2, 1, 1); });
   },
   traj(c) {
     c.fillStyle = '#0f1424'; c.fillRect(0, 0, 80, 50);
@@ -362,36 +378,36 @@ const figs = {
     seed = 3; for (let x = 10; x < 44; x += 5) { const y = f(x) + Math.round(rnd() * 3 - 1.5); c.fillStyle = '#8fb0ff'; c.fillRect(x - 1, y - 1, 3, 3); }
     line(c, 44, 6, 44, 43, '#3a4675', true);
   },
-  calib(c) {
+  stock(c) {
     c.fillStyle = '#0f1424'; c.fillRect(0, 0, 80, 50);
-    const ox = 14, oy = 6, ax = [7, 1.6], ay = [2.2, 5.2], det = ax[0] * ay[1] - ay[0] * ax[1];
-    for (let y = 0; y < 50; y++) for (let x = 0; x < 80; x++) {
-      const dx = x - ox, dy = y - oy, i = (dx * ay[1] - dy * ay[0]) / det, j = (dy * ax[0] - dx * ax[1]) / det;
-      if (i >= 0 && i < 7 && j >= 0 && j < 6) { c.fillStyle = (Math.floor(i) + Math.floor(j)) % 2 ? '#1b1f2e' : '#e9e6dc'; c.fillRect(x, y, 1, 1); }
-    }
-    for (let i = 1; i < 7; i++) for (let j = 1; j < 6; j++) {
-      const x = Math.round(ox + i * ax[0] + j * ay[0]), y = Math.round(oy + i * ax[1] + j * ay[1]);
-      c.fillStyle = '#ff3b2f'; c.fillRect(x - 1, y, 3, 1); c.fillRect(x, y - 1, 1, 3);
-    }
+    for (let y = 8; y < 40; y += 8) line(c, 2, y, 77, y, '#1f2742');
+    seed = 21; let p = 30; const ys = [];
+    for (let x = 2; x < 78; x++) { p += (rnd() - 0.42) * 2.4; p = Math.max(8, Math.min(36, p)); ys.push(Math.round(50 - p - 8)); }
+    ys.forEach((y, i) => { c.fillStyle = '#16304a'; c.fillRect(i + 2, y, 1, 38 - y); });
+    ys.forEach((y, i) => { if (i) line(c, i + 1, ys[i - 1], i + 2, y, '#7fd0ff'); });
+    for (let i = 0; i < 76; i += 3) { const h = 2 + Math.round(rnd() * 6); c.fillStyle = '#3a4675'; c.fillRect(i + 2, 49 - h, 2, h); }
+    [[14, '#5fd068', 1], [33, '#ff6a5c', -1], [52, '#5fd068', 1], [68, '#ff6a5c', -1]].forEach(([i, col, d]) => {
+      const x = i + 2, y = ys[i] + (d > 0 ? 4 : -6);
+      c.fillStyle = col; if (d > 0) { c.fillRect(x, y, 1, 1); c.fillRect(x - 1, y + 1, 3, 1); c.fillRect(x - 2, y + 2, 5, 1); } else { c.fillRect(x - 2, y, 5, 1); c.fillRect(x - 1, y + 1, 3, 1); c.fillRect(x, y + 2, 1, 1); }
+    });
   },
-  cloud(c) {
+  music(c) {
     c.fillStyle = '#0f1424'; c.fillRect(0, 0, 80, 50);
-    seed = 11; const pts = [];
-    for (let k = 0; k < 900; k++) pts.push([rnd() * 4 - 2, 0, rnd() * 4 - 2]);
-    for (let k = 0; k < 500; k++) { const f = Math.floor(rnd() * 3), a = rnd(), b = rnd(); pts.push(f === 0 ? [-1.4 + a * 1.2, b * 0.9, -0.6] : f === 1 ? [-1.4 + a * 1.2, 0.9, -0.6 + b * 0.9] : [-0.2, a * 0.9, -0.6 + b * 0.9]); }
-    for (let k = 0; k < 500; k++) { const th = rnd() * 6.283, ph = Math.acos(2 * rnd() - 1); pts.push([0.9 + 0.5 * Math.sin(ph) * Math.cos(th), 0.5 + 0.5 * Math.cos(ph), 0.6 + 0.5 * Math.sin(ph) * Math.sin(th)]); }
-    for (let k = 0; k < 300; k++) pts.push([rnd() * 4 - 2, rnd() * 1.8, -2]);
-    const ry = 0.6, rx = 0.45, cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx);
-    pts.map(([x, y, z]) => { const x1 = x * cy + z * sy, z1 = -x * sy + z * cy, y1 = y * cx - z1 * sx, z2 = y * sx + z1 * cx; return [x1, y1, z2, y]; })
-      .sort((a, b) => a[2] - b[2])
-      .forEach(([x, y, , h]) => { c.fillStyle = cmap(0.15 + h / 2.2); c.fillRect(Math.round(40 + x * 13), Math.round(32 - y * 13), 1, 1); });
+    const R = (col, x, y, w, h) => { c.fillStyle = col; c.fillRect(x, y, w, h); };
+    for (let y = -9; y <= 9; y++) for (let x = -9; x <= 9; x++) if (x * x + y * y <= 85) R('#f3c6a5', 16 + x, 25 + y, 1, 1);
+    R('#2a1d1a', 12, 21, 2, 3); R('#2a1d1a', 19, 21, 2, 3);
+    R('#2a1d1a', 11, 28, 1, 1); R('#2a1d1a', 12, 29, 1, 1); R('#2a1d1a', 13, 30, 7, 1); R('#2a1d1a', 20, 29, 1, 1); R('#2a1d1a', 21, 28, 1, 1);
+    [[4, 12, 25, 1], [4, 12, 1, 26], [28, 12, 1, 26], [4, 37, 25, 1]].forEach(([x, y, w, h]) => R('#5fd068', x, y, w, h));
+    R('#e6e9f5', 32, 24, 8, 1); R('#e6e9f5', 38, 22, 1, 5); R('#e6e9f5', 39, 23, 1, 3);
+    const hs = [10, 18, 26, 20, 30, 22, 14, 24, 16, 8];
+    hs.forEach((h, i) => { for (let k = 0; k < h; k += 2) R(k > 20 ? '#ff6a5c' : k > 12 ? '#ffb35c' : '#c08bff', 44 + i * 3, 42 - k, 2, 1); });
   }
 };
 document.querySelectorAll('canvas.fig').forEach(cv => figs[cv.dataset.f](cv.getContext('2d')));
 
-/* ================= walking path ================= */
+/* ================= walking cat ================= */
 const track = document.getElementById('track'), walker = document.getElementById('walker');
-const ids = ['about', 'now', 'projects', 'research', 'notes', 'contact'];
+const ids = ['about', 'now', 'research', 'projects', 'writing', 'contact'];
 let flags = [];
 function layoutFlags() {
   track.querySelectorAll('.flag').forEach(f => f.remove());
@@ -405,7 +421,7 @@ function layoutFlags() {
   place();
 }
 let frame = 0, lastY = scrollY, acc = 0, idleT = null;
-function drawWalker(f) { walker.style.setProperty('--y', f === 1 ? '-2px' : '0px'); }
+function hop(f) { walker.style.setProperty('--y', f === 1 ? '-2px' : '0px'); }
 function place() {
   const w = track.clientWidth - 44, max = document.documentElement.scrollHeight - innerHeight;
   const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
@@ -417,13 +433,12 @@ addEventListener('scroll', () => {
   if (dy) walker.style.setProperty('--f', dy < 0 ? '-1' : '1');
   if (!reduce) {
     acc += Math.abs(dy);
-    if (acc > 14) { acc = 0; frame = frame === 1 ? 2 : 1; drawWalker(frame); }
-    clearTimeout(idleT); idleT = setTimeout(() => drawWalker(0), 160);
+    if (acc > 14) { acc = 0; frame = frame === 1 ? 2 : 1; hop(frame); }
+    clearTimeout(idleT); idleT = setTimeout(() => hop(0), 160);
   }
   place();
 }, {passive: true});
 const ro = new ResizeObserver(layoutFlags); ro.observe(document.body);
-drawWalker(0);
 layoutFlags();
 
 /* ================= theme-aware icons ================= */
