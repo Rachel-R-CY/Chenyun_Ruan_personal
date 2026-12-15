@@ -183,6 +183,7 @@ footer{padding:18px 0;color:var(--mute);font-size:14px}
       <h2>About me</h2>
       <p>I started out in Applied &amp; Computational Mathematics and Computer Science at UC Irvine, then transferred to UCLA in fall 2026.</p>
       <p>Along the way I've worked on data-driven modeling (urban heat from NASA satellite data), optimal control (from Pontryagin's principle to how neural networks are trained), and now computational fabrication. The common thread: using mathematical frameworks and computation to say something concrete about the physical world.</p>
+      <p>Off the clock, I'm a cat person: I adopted two cats this summer, and the pixel cat walking along the top of this page is in their honor. I read philosophy, Camus and Hesse most of all. My favorite piece of math is Hilbert's Hotel: a hotel with infinitely many rooms that is completely full and can still take in new guests.</p>
       <dl class="facts">
         <dt>Studying</dt><dd>B.S. Applied Mathematics, specialization in Computing, UCLA</dd>
         <dt>Before</dt><dd>UC Irvine, Applied &amp; Computational Math and CS · GPA 3.95 · Dean's Honor List every quarter</dd>
@@ -194,6 +195,8 @@ footer{padding:18px 0;color:var(--mute);font-size:14px}
     <div class="inv">
       <h3>Toolkit</h3>
       <div class="slots" id="slots"></div>
+      <h3 style="margin-top:24px">Off the clock</h3>
+      <div class="slots" id="hobbies"></div>
     </div>
   </div>
 </section>
@@ -258,6 +261,11 @@ const slots = [
   ['book', 'Math', 'optimal control, analysis, probability'],
   ['bubble', 'Languages', 'English, Chinese']
 ];
+const hobbies = [
+  ['cat', 'Cats', 'two, adopted summer 2026'],
+  ['book', 'Philosophy', 'Camus, Hesse'],
+  ['inf', 'Favorite math', "Hilbert's Hotel"]
+];
 const now = [
   ['Researching', 'PixelMelt: how ironing changes the look and structure of fuse-bead art.'],
   ['Reading', "Advanced Mathematics, in a directed reading with Prof. Patrick Guidotti."],
@@ -299,7 +307,9 @@ const posts = [
 
 /* ================= render ================= */
 const fig = (name, cap) => `<figure><canvas class="px fig" data-f="${name}" width="80" height="50"></canvas><figcaption>${esc(cap)}</figcaption></figure>`;
-document.getElementById('slots').innerHTML = slots.map(([i,b,s]) => `<div class="slot panel"><canvas class="px ic" data-i="${i}" width="10" height="10"></canvas><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+const slotHTML = ([i,b,s]) => `<div class="slot panel"><canvas class="px ic" data-i="${i}" width="10" height="10"></canvas><b>${esc(b)}</b><span>${esc(s)}</span></div>`;
+document.getElementById('slots').innerHTML = slots.map(slotHTML).join('');
+document.getElementById('hobbies').innerHTML = hobbies.map(slotHTML).join('');
 document.getElementById('nowList').innerHTML = now.map(([h,p]) => `<article class="panel"><h3>${esc(h)}</h3><p>${esc(p)}</p></article>`).join('');
 document.getElementById('resList').innerHTML = research.map(r => `<article class="res">${fig(r.fig, r.cap)}<div><h3>${esc(r.title)}${r.badge ? `<span class="badge">${esc(r.badge)}</span>` : ''}</h3><p class="meta">${esc(r.meta)}</p><ul>${r.pts.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div></article>`).join('');
 document.getElementById('projs').innerHTML = projs.map(p => `<article class="proj panel">${fig(p.fig, p.cap)}<h3>${esc(p.title)}</h3><span class="when">${esc(p.when)}</span><p>${esc(p.text)}</p>${p.link ? `<a href="${esc(p.link)}">${esc(p.linkText)}</a>` : ''}<div class="tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div></article>`).join('');
@@ -319,11 +329,13 @@ const icons = {
   grid:  ['oooooooooo','oaaoaaoaao','oooooooooo','o..o..o..o','o..o..o..o','oooooooooo','o..o..o..o','o..o..o..o','oooooooooo','..........'],
   branch:['.oo....oo.','.oo....oo.','..a....a..','..a...a...','..a..a....','..aaa.....','..a.......','..a.......','.oo.......','.oo.......'],
   book:  ['.ooooooo..','.oaaaaaao.','.oaalllao.','.oaaaaaao.','.oaalllao.','.oaaaaaao.','.oaaaaaao.','.ooooooooo','.owwwwwwwo','..ooooooo.'],
-  bubble:['..........','..........','.oooooooo.','owwwwwwwwo','owawawawwo','owwwwwwwwo','.oooooooo.','..oo......','..o.......','..........']
+  bubble:['..........','..........','.oooooooo.','owwwwwwwwo','owawawawwo','owwwwwwwwo','.oooooooo.','..oo......','..o.......','..........'],
+  cat:   ['.o......o.','.oo....oo.','.ocoooaco.','occcccccco','ococcccoco','occcccccco','occcclccco','.occcccco.','..oooooo..','..........'],
+  inf:   ['..........','..........','.aa....aa.','a..a..a..a','a...aa...a','a...aa...a','a..a..a..a','.aa....aa.','..........','..........']
 };
 function resolved(prop) { const el = document.createElement('i'); el.style.color = `var(${prop})`; document.body.appendChild(el); const c = getComputedStyle(el).color; el.remove(); return c; }
 function drawIcons() {
-  const pal = {o: resolved('--ink'), a: resolved('--acc'), l: '#ffd2cc', w: '#c9b48a', g: '#5aa83c'};
+  const pal = {o: resolved('--ink'), a: resolved('--acc'), l: '#e8909f', w: '#c9b48a', g: '#5aa83c', c: '#8a8076'};
   document.querySelectorAll('canvas.ic').forEach(c => { const x = c.getContext('2d'); x.clearRect(0,0,10,10); drawMap(x, icons[c.dataset.i], pal, 0, 0); });
 }
 
