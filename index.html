@@ -278,13 +278,14 @@ const research = [
    meta:'AIVC Lab, UCLA · Advisor: Prof. Chenfanfu Jiang · Oct 2026 – now',
    pts:['Investigating how thermal fusion (ironing) affects the appearance and structural integrity of fuse-bead artwork, toward fabrication-aware bead layout optimization.',
         'Proposed a multi-stage framework combining thermal fusion modeling, graph-based structural analysis and Bayesian optimization to jointly optimize bead layouts and ironing parameters.',
-        'Benchmarked 12 bead-pattern generation methods (web tools and research models including SD-πXL) and found that existing methods ignore post-ironing appearance and structure.',
+        'Built a literature map of 59 related works and 8 existing tools, then benchmarked 12 bead-pattern generation methods (including SD-πXL) and found that existing methods ignore post-ironing appearance and structure.',
         'Designing calibration experiments for geometric deformation, color bleeding and bond strength under different ironing conditions.']},
   {fig:'traj', cap:'Estimating physical quantities from motion in video.',
-   title:'QuantiPhy: physical quantities from video', badge:'Exploratory',
-   meta:'AIVC Lab, UCLA',
-   pts:['Analyzed failure cases of a VLM pipeline that estimates physical quantities from videos.',
-        'Prototyped rule-based fixes that raised accuracy (MRA) on a 20-question dev set from 0.305 to 0.395.']},
+   title:'QuantiPhy: measuring physics from video', badge:'Exploratory',
+   meta:'AIVC Lab, UCLA · QuantiPhy challenge, open-weights track · Nov 2026',
+   pts:['Worked on a pipeline that reconstructs a measurable physical scene from a video (tracking, measurement, scene fitting) so a vision-language model can answer questions such as how fast a ball moves or how tall an object is.',
+        'Ran the open Qwen model on cloud GPUs, analyzed every failure on a 20-question dev set, and grouped the causes by pipeline stage.',
+        'Turned the causes into five general rules, each behind its own switch and checked first offline and then in controlled GPU runs; accuracy (MRA) rose from 0.305 to 0.395.']},
   {fig:'heat', cap:'Land surface temperature, with cooler tree-covered areas.',
    title:'Extreme heat analysis with NASA ECOSTRESS data', badge:'',
    meta:'E3 Environmental Health Lab, UC Irvine · Advisor: Prof. Jun Wu · Mar – Sep 2025',
@@ -294,15 +295,19 @@ const research = [
 ];
 const projs = [
   {fig:'stock', cap:'Price trend with buy and sell signals.', title:'Lumen: AI-powered stock analysis', when:'Feb 2026 – now',
-   text:'A full-stack web app with a multi-agent Python/Flask backend that combines news, prices, quantitative indicators and earnings into buy, hold or sell signals, using LLM sentiment analysis plus XGBoost and LSTM trend models.',
+   text:'A full-stack web app where separate agents fetch news, prices, technical indicators and earnings data; Claude scores the sentiment of each headline, and a synthesis agent turns everything into a seven-level call from Strong Buy to Strong Sell, with target price and risk. Trend models use XGBoost and an LSTM.',
    tags:['Python','Flask','Claude API','XGBoost','PyTorch'], link:'https://lumeninvest.up.railway.app/about', linkText:'Visit Lumen'},
   {fig:'music', cap:'Detected emotion in, music out.', title:'Emotion-to-music recommender', when:'May 2025 · 1st place of 35 teams',
    text:'Built at the AWS Cloud Hacks Hackathon: a recommendation system that maps emotion signals from a user’s face to personalized music, using Amazon Rekognition and AWS Lambda.',
-   tags:['AWS Rekognition','AWS Lambda'], link:'', linkText:''}
+   tags:['AWS Rekognition','AWS Lambda'], link:'', linkText:''},
+  {fig:'rocket', cap:'Phase plane: bang-bang paths meeting the switching curve.', title:'Rocket railroad: time-optimal control', when:'Winter 2026 · Math 199',
+   text:'A cart on a track with a bounded engine must stop at the origin as fast as possible. I solved it in MATLAB with shooting, reversing and switching-curve methods, and checked the bang-bang answer predicted by the theory.',
+   tags:['MATLAB','Optimal control','ODEs'], link:'', linkText:''}
 ];
 const posts = [
-  ['Jun 2026', "Pontryagin's Maximum Principle and deep learning", 'Expository paper tracing the PMP from the calculus of variations to deep learning, viewing neural network training as a continuous-time optimal control problem (after Li, Chen, Tai & E, 2018).'],
-  ['Spring 2026', 'The general PMP and endpoint conditions', 'Directed Reading Program talk at UC Irvine, co-presented: calculus of variations, the Euler–Lagrange equation and the Hamiltonian formulation.']
+  ['Jun 2026', "From Calculus of Variations to Deep Learning: An Introduction to Pontryagin's Maximum Principle", 'Expository paper: the calculus of variations, the Hamiltonian formulation and constrained optimization leading to the PMP, then neural network training read as an optimal control problem (after Li, Chen, Tai & E, 2018).'],
+  ['Jun 2026', 'Pontryagin Maximization Principle: General Version and Endpoint Conditions', 'Talk at the UC Irvine Math Directed Reading Program, with Ricky Sun, Adithya Kumar and Mark Escandon.'],
+  ['Mar 2026', 'Mathematical Control Theory', 'Math 199 final presentation with five classmates, advised by Jaaziel Lopez De La Luz: reachable sets, the bang-bang principle, the Krein–Milman theorem and criteria for controllability.']
 ];
 
 /* ================= render ================= */
@@ -402,6 +407,20 @@ const figs = {
       const x = i + 2, y = ys[i] + (d > 0 ? 4 : -6);
       c.fillStyle = col; if (d > 0) { c.fillRect(x, y, 1, 1); c.fillRect(x - 1, y + 1, 3, 1); c.fillRect(x - 2, y + 2, 5, 1); } else { c.fillRect(x - 2, y, 5, 1); c.fillRect(x - 1, y + 1, 3, 1); c.fillRect(x, y + 2, 1, 1); }
     });
+  },
+  rocket(c) {
+    c.fillStyle = '#0f1424'; c.fillRect(0, 0, 80, 50);
+    const ox = 40, oy = 25, s = 6;
+    line(c, 2, oy, 77, oy, '#3a4675'); line(c, ox, 2, ox, 47, '#3a4675');
+    const P = (x, y, col) => { const X = Math.round(ox + x * s), Y = Math.round(oy - y * s); if (X >= 0 && X < 80 && Y >= 0 && Y < 50) { c.fillStyle = col; c.fillRect(X, Y, 1, 1); } };
+    for (let v = -3.6; v <= 3.6; v += 0.02) P(v > 0 ? -v * v / 2 : v * v / 2, v, '#ffd27a');
+    [[-1.5, 2.5], [4, 1], [2.5, -2.6], [-4.5, -0.5]].forEach(([x0, v0]) => {
+      const a = x0 > -v0 * Math.abs(v0) / 2 ? -1 : 1;
+      const vs = a < 0 ? -Math.sqrt(x0 + v0 * v0 / 2) : Math.sqrt(v0 * v0 / 2 - x0);
+      for (let v = v0; a < 0 ? v >= vs : v <= vs; v += a * 0.01) P(x0 + (v * v - v0 * v0) / (2 * a), v, '#7fd0ff');
+      c.fillStyle = '#ff6a5c'; c.fillRect(Math.round(ox + x0 * s) - 1, Math.round(oy - v0 * s) - 1, 3, 3);
+    });
+    c.fillStyle = '#5fd068'; c.fillRect(ox - 1, oy - 1, 3, 3);
   },
   music(c) {
     c.fillStyle = '#0f1424'; c.fillRect(0, 0, 80, 50);
