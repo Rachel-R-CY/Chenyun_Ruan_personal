@@ -280,12 +280,6 @@ const research = [
         'Proposed a multi-stage framework combining thermal fusion modeling, graph-based structural analysis and Bayesian optimization to jointly optimize bead layouts and ironing parameters.',
         'Built a literature map of 59 related works and 8 existing tools, then benchmarked 12 bead-pattern generation methods (including SD-πXL) and found that existing methods ignore post-ironing appearance and structure.',
         'Designing calibration experiments for geometric deformation, color bleeding and bond strength under different ironing conditions.']},
-  {fig:'traj', cap:'Estimating physical quantities from motion in video.',
-   title:'QuantiPhy: measuring physics from video', badge:'Exploratory',
-   meta:'AIVC Lab, UCLA · QuantiPhy challenge, open-weights track · Nov 2026',
-   pts:['Worked on a pipeline that reconstructs a measurable physical scene from a video (tracking, measurement, scene fitting) so a vision-language model can answer questions such as how fast a ball moves or how tall an object is.',
-        'Ran the open Qwen model on cloud GPUs, analyzed every failure on a 20-question dev set, and grouped the causes by pipeline stage.',
-        'Turned the causes into five general rules, each behind its own switch and checked first offline and then in controlled GPU runs; accuracy (MRA) rose from 0.305 to 0.395.']},
   {fig:'heat', cap:'Land surface temperature, with cooler tree-covered areas.',
    title:'Extreme heat analysis with NASA ECOSTRESS data', badge:'',
    meta:'E3 Environmental Health Lab, UC Irvine · Advisor: Prof. Jun Wu · Mar – Sep 2025',
@@ -385,15 +379,6 @@ const figs = {
       c.fillStyle = hcol(v); c.fillRect(x, y, 2, 2);
     }
     blobs.forEach(([bx, by]) => { c.fillStyle = '#2f7a35'; c.fillRect(Math.round(bx) - 1, Math.round(by) - 1, 3, 2); c.fillStyle = '#4caf50'; c.fillRect(Math.round(bx), Math.round(by) - 2, 1, 1); });
-  },
-  traj(c) {
-    c.fillStyle = '#0f1424'; c.fillRect(0, 0, 80, 50);
-    line(c, 6, 44, 76, 44, '#3a4675'); line(c, 6, 4, 6, 44, '#3a4675');
-    const f = x => Math.round(44 - (34 - 0.03 * (x - 26) ** 2));
-    let py = f(8);
-    for (let x = 8; x < 76; x++) { const y = Math.min(44, f(x)); if (x > 8) line(c, x - 1, py, x, y, x < 44 ? '#e6e9f5' : '#ff6a5c', x >= 44); py = y; }
-    seed = 3; for (let x = 10; x < 44; x += 5) { const y = f(x) + Math.round(rnd() * 3 - 1.5); c.fillStyle = '#8fb0ff'; c.fillRect(x - 1, y - 1, 3, 3); }
-    line(c, 44, 6, 44, 43, '#3a4675', true);
   },
   stock(c) {
     c.fillStyle = '#0f1424'; c.fillRect(0, 0, 80, 50);
