@@ -170,7 +170,7 @@ footer{padding:18px 0 28px;color:var(--mute);font-size:14px}
 </section>
 
 <section class="band" id="about">
-  <div class="wrap cols">
+  <div class="wrap">
     <div class="about">
       <h2>About me</h2>
       <p>I started out in Applied &amp; Computational Mathematics and Computer Science at UC Irvine, then transferred to UCLA in fall 2026.</p>
@@ -182,10 +182,6 @@ footer{padding:18px 0 28px;color:var(--mute);font-size:14px}
         <dt>Based in</dt><dd>Los Angeles</dd>
         <dt>Languages</dt><dd>English, Chinese (native)</dd>
       </dl>
-    </div>
-    <div class="inv">
-      <h3>Toolkit</h3>
-      <div class="slots" id="slots"></div>
     </div>
   </div>
 </section>
@@ -252,14 +248,6 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ================= content: edit here ================= */
-const slots = [
-  ['code', 'Python · C++', 'main languages'],
-  ['chart', 'MATLAB', 'numerics'],
-  ['grid', 'pandas · NumPy', 'regression, random forest'],
-  ['branch', 'Git · Docker', 'GitHub, GitLab'],
-  ['book', 'Math', 'optimal control, analysis, probability'],
-  ['bubble', 'Languages', 'English, Chinese']
-];
 const hobbies = [
   ['cat', 'Cats', 'two, adopted summer 2026'],
   ['book', 'Philosophy', 'Camus, Hesse'],
@@ -313,7 +301,6 @@ const posts = [
 /* ================= render ================= */
 const fig = (name, cap) => `<figure><canvas class="px fig" data-f="${name}" width="80" height="50"></canvas><figcaption>${esc(cap)}</figcaption></figure>`;
 const slotHTML = ([i,b,s]) => `<div class="slot panel"><canvas class="px ic" data-i="${i}" width="10" height="10"></canvas><b>${esc(b)}</b><span>${esc(s)}</span></div>`;
-document.getElementById('slots').innerHTML = slots.map(slotHTML).join('');
 document.getElementById('hobbies').innerHTML = hobbies.map(slotHTML).join('');
 document.getElementById('nowList').innerHTML = now.map(([h,p]) => `<article class="panel"><h3>${esc(h)}</h3><p>${esc(p)}</p></article>`).join('');
 document.getElementById('resList').innerHTML = research.map(r => `<article class="res">${fig(r.fig, r.cap)}<div><h3>${esc(r.title)}${r.badge ? `<span class="badge">${esc(r.badge)}</span>` : ''}</h3><p class="meta">${esc(r.meta)}</p><ul>${r.pts.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div></article>`).join('');
