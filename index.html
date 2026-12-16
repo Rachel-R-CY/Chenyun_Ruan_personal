@@ -92,6 +92,9 @@ figcaption{font-size:13px;color:var(--mute);margin-top:6px;line-height:1.45}
 .res ul{margin:0;padding-left:18px;max-width:70ch}.res li{margin-bottom:6px}
 .badge{display:inline-block;font-size:12px;font-weight:500;padding:0 7px;border-radius:99px;border:1px solid var(--acc);color:var(--acc);margin-left:8px;vertical-align:2px}
 .sub{margin:30px 0 4px;font-size:18px}
+.fun-lead{max-width:64ch;margin:0 0 14px}
+.slots.fun{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px}
+@media(max-width:600px){.slots.fun{grid-template-columns:minmax(0,1fr)}}
 
 /* projects */
 .projs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
@@ -172,7 +175,6 @@ footer{padding:18px 0 28px;color:var(--mute);font-size:14px}
       <h2>About me</h2>
       <p>I started out in Applied &amp; Computational Mathematics and Computer Science at UC Irvine, then transferred to UCLA in fall 2026.</p>
       <p>Along the way I've worked on data-driven modeling (urban heat from NASA satellite data), optimal control (from Pontryagin's principle to how neural networks are trained), and now computational fabrication. The common thread: using mathematical frameworks and computation to say something concrete about the physical world.</p>
-      <p>Off the clock, I'm a cat person: I adopted two cats this summer, and the pixel cat walking along the top of this page is in their honor. I read philosophy, Camus and Hesse most of all. My favorite piece of math is Hilbert's Hotel: a hotel with infinitely many rooms that is completely full and can still take in new guests.</p>
       <dl class="facts">
         <dt>Studying</dt><dd>B.S. Applied Mathematics, specialization in Computing, UCLA</dd>
         <dt>Before</dt><dd>UC Irvine, Applied &amp; Computational Math and CS · GPA 3.95 · Dean's Honor List every quarter</dd>
@@ -184,8 +186,6 @@ footer{padding:18px 0 28px;color:var(--mute);font-size:14px}
     <div class="inv">
       <h3>Toolkit</h3>
       <div class="slots" id="slots"></div>
-      <h3 style="margin-top:24px">Off the clock</h3>
-      <div class="slots" id="hobbies"></div>
     </div>
   </div>
 </section>
@@ -218,6 +218,14 @@ footer{padding:18px 0 28px;color:var(--mute);font-size:14px}
   <div class="wrap">
     <h2>Writing &amp; talks</h2>
     <ul class="posts" id="posts"></ul>
+  </div>
+</section>
+
+<section class="band" id="fun">
+  <div class="wrap">
+    <h2>Fun facts</h2>
+    <p class="fun-lead">I'm a cat person: I adopted two cats this summer, and the pixel cat walking along the top of this page is in their honor. I read philosophy, Camus and Hesse most of all. My favorite piece of math is Hilbert's Hotel: a hotel with infinitely many rooms that is completely full and can still take in new guests.</p>
+    <div class="slots fun" id="hobbies"></div>
   </div>
 </section>
 
