@@ -269,9 +269,9 @@ const reading = [
   ['Jan – Jun 2026', 'Mathematical Optimal Control', "Directed reading at UC Irvine with mentor Jaaziel Lopez De La Luz, working through Evans' notes on optimal control and Pontryagin's Maximum Principle. It led to the paper and talks under Writing & talks."]
 ];
 const projs = [
-  {fig:'sound', cap:'Three levels of help: full sound-alike, hard parts only, then the original alone. Red marks sounds your language lacks.', title:'Say it in your own sounds', when:'Dec 2026 – now · in progress',
-   text:'A pronunciation crutch for speaking any foreign language on day one. It spells foreign phrases with sounds from your native language (Mandarin and Cantonese speakers get different versions), flags in red the sounds your language does not have, and scores your read-aloud to show which sound was off. The help fades in three steps as you improve. First version: Mandarin to English or Japanese.',
-   tags:['Speech recognition','Phonetics','TTS'], link:'', linkText:''},
+  {fig:'sound', cap:'Planned: three levels of help, from full sound-alike to hard parts only to the original alone. Red marks sounds your language lacks.', title:'Mockuage: say it in your own sounds', when:'Dec 2026 – now · in progress',
+   text:'A pronunciation crutch for speaking a foreign language on day one. Mockuage spells English or Japanese phrases in Mandarin sound-alikes (ありがとう → 阿里嘎多), flags in red the sounds Mandarin lacks, and scores your read-aloud phone by phone (wav2vec2 phoneme model, forced alignment, GOP). After calibration on speechocean762, scores correlate 0.48 with human phone ratings on 2,500 held-out recordings, and the app flags 5% of phones instead of 25%. Next: help that fades as you improve, and more native languages.',
+   tags:['Speech recognition','Phonetics','Calibration'], link:'https://rachel-r-cy.github.io/mockuage/', linkText:'Project page & demo'},
   {fig:'stock', cap:'Price trend with buy and sell signals.', title:'Lumen: AI-powered stock analysis', when:'Feb 2026 – now',
    text:'A full-stack web app where separate agents fetch news, prices, technical indicators and earnings data; Claude scores the sentiment of each headline, and a synthesis agent turns everything into a seven-level call from Strong Buy to Strong Sell, with target price and risk. Trend models use XGBoost and an LSTM.',
    tags:['Python','Flask','Claude API','XGBoost','PyTorch'], link:'https://lumeninvest.up.railway.app/about', linkText:'Visit Lumen'},
