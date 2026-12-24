@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moodify · Chenyun Ruan</title>
+<link rel="icon" href="../cat-face.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="project.css">
+</head>
+<body>
+<header><div class="wrap bar"><a class="home" href="../index.html">Chenyun Ruan</a><a class="back" href="../index.html#projects">← Back to home</a></div></header>
+
+<main class="wrap">
+<section class="intro">
+  <h1>Moodify: music for your mood</h1>
+  <p class="meta">AI@UCI AWS CloudHacks 2025 · UC Irvine · May 9 – 12, 2025 · Creative tools track · <b>First Overall</b></p>
+  <p class="lede">It's often hard to find songs that match exactly how you feel. Moodify lets you type in a mood, like “calm” or “hyped”, or upload a picture, and builds a set of real songs to match.</p>
+  <div class="links"><a href="https://devpost.com/software/mood-board-d4hz2e">Devpost page →</a><a href="https://www.youtube.com/watch?v=SWm3EFv9J3c">Demo video →</a></div>
+</section>
+
+<figure>
+  <canvas class="px fig" data-f="music" width="80" height="50"></canvas>
+  <figcaption>Illustration: a mood or a picture in, songs out.</figcaption>
+</figure>
+
+<h2>What it does</h2>
+<ul>
+  <li>Claude suggests 10 songs that match the mood.</li>
+  <li>The Spotify Web API looks up each suggestion as a real track and shows it in a grid with album art and artist.</li>
+  <li>For a picture, AWS Rekognition first extracts keywords from the image, which then stand in for the mood.</li>
+  <li><b>Like</b> a song to get 5 similar suggestions; <b>dislike</b> it to replace it right away.</li>
+</ul>
+
+<h2>How it's built</h2>
+<dl class="facts">
+  <dt>Frontend</dt><dd>React and CSS</dd>
+  <dt>Backend</dt><dd>AWS Lambda (Python) with several endpoints, behind API Gateway</dd>
+  <dt>Song ideas</dt><dd>Claude 3.5 Haiku through AWS Bedrock</dd>
+  <dt>Images</dt><dd>AWS Rekognition for image labels</dd>
+  <dt>Music</dt><dd>Spotify Web API</dd>
+</dl>
+<p>One of the trickier parts was getting Claude's suggestions into a clean, structured form, and getting songs that actually fit the mood rather than songs whose titles just start with the keyword.</p>
+
+<h2>Team</h2>
+<p>Built in one weekend with Isha Kotalwar, who led the backend (Lambda, Bedrock, Rekognition), and Kaelyn Sung, who led the React frontend. It was my first hackathon and my first time using AWS: I sketched the interface in Figma and learned to develop along the way. None of us had used AWS before, and we won first place overall.</p>
+
+<h2>What's next</h2>
+<p>Letting people connect their own Spotify account, so the songs can be saved as a playlist with one click.</p>
+
+<nav class="next"><a href="../index.html#projects">← All projects</a><a href="https://devpost.com/software/mood-board-d4hz2e">Devpost page →</a></nav>
+</main>
+<script src="../figs.js"></script>
+<script>drawFigs();</script>
+</body>
+</html>
