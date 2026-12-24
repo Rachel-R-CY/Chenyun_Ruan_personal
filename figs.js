@@ -59,13 +59,13 @@ const figs = {
   sound(c) {
     c.fillStyle = '#0f1424'; c.fillRect(0, 0, 80, 50);
     const R = (col, x, y, w, h) => { c.fillStyle = col; c.fillRect(x, y, w, h); };
-    const rows = [[1, 1, 1, 1, 1], [0, 1, 0, 0, 1], [0, 0, 0, 0, 0]];
+    const rows = [[1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [0, 0, 0, 0, 0]];
     rows.forEach((hint, r) => {
       const y = 6 + r * 15, alpha = ['#e6e9f5', '#b8bdd6', '#7d84a8'][r];
       let x = 5;
       [9, 6, 10, 7, 8].forEach((w, k) => {
         R('#7fd0ff', x, y + 6, w, 2);
-        if (hint[k]) R(k === 1 || k === 4 ? '#ff6a5c' : alpha, x, y, w, 3);
+        if (hint[k]) R(k === 1 || k === 4 ? '#ff6a5c' : alpha, x, y + (r ? 2 : 0), w, r ? 1 : 3);
         x += w + 3;
       });
       for (let i = 0; i < 12; i++) { const h = 1 + Math.round(4 * Math.abs(Math.sin(i * 1.7 + r))); R('#5fd068', 60 + i, y + 8 - h, 1, h); }

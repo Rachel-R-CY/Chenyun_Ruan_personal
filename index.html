@@ -241,7 +241,7 @@ footer{padding:18px 0 28px;color:var(--mute);font-size:14px}
 
 <footer><div class="wrap">Chenyun Ruan · planted and tended by hand · last watered December 2026</div></footer>
 
-<script src="figs.js"></script>
+<script src="figs.js?v=2"></script>
 <script>
 {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -272,9 +272,9 @@ const reading = [
   ['Jan – Jun 2026', 'Mathematical Optimal Control', "Directed reading at UC Irvine with mentor Jaaziel Lopez De La Luz, working through Evans' notes on optimal control and Pontryagin's Maximum Principle, including a time-optimal “rocket railroad” problem I solved in MATLAB. It led to the paper and talks under Writing & talks.", 'projects/optimal-control.html']
 ];
 const projs = [
-  {fig:'sound', cap:'Planned: three levels of help, from full sound-alike to hard parts only to the original alone. Red marks sounds your language lacks.', title:'Mockuage: say it in your own sounds', when:'Dec 2026 – now · in progress',
-   text:'A pronunciation crutch for speaking a foreign language on day one. You type what you want to say in Chinese; Mockuage translates it with a local model, shows a back-translation so you can check the meaning, and spells the result in Mandarin sound-alikes (ありがとう → 阿里嘎多). It flags in red the sounds Mandarin lacks and scores your read-aloud phone by phone (wav2vec2 phoneme model, forced alignment, GOP). After calibration on speechocean762, scores correlate 0.48 with human phone ratings on 2,500 held-out recordings, and the app flags 5% of phones instead of 25%. Characters are picked so their Mandarin tones follow English stress, which puts the pitch peak on the stressed syllable 78% of the time, up from 58%. The English version runs entirely in the browser. Next: help that fades as you improve, and more native languages.',
-   tags:['Speech recognition','Phonetics','Calibration'], link:'https://rachel-r-cy.github.io/mockuage/app/', linkText:'Try it online (English)'},
+  {fig:'sound', cap:'Three levels of help, from full sound-alike to pinyin to the original alone, switched by hand for now. Red marks sounds your language lacks.', title:'Mockuage: say it in your own sounds', when:'Dec 2026 – now · in progress',
+   text:'A pronunciation crutch for speaking a foreign language on day one. You type what you want to say in Chinese; Mockuage translates it with a local model, shows a back-translation so you can check the meaning, and spells the result in Mandarin sound-alikes (ありがとう → 阿哩嘎多). It flags in red the sounds Mandarin lacks and scores your read-aloud phone by phone (wav2vec2 phoneme model, forced alignment, GOP). After calibration on speechocean762, scores correlate 0.48 with human phone ratings on 2,500 held-out recordings, and the app flags 5% of phones instead of 25%. Characters are picked so their Mandarin tones follow English stress, which puts the pitch peak on the stressed syllable 78% of the time, up from 58%. On a 100-sentence travel test set I built and labeled by hand, a 4-bit Qwen2.5-7B cut meaning errors from 7 to 3. Every smaller model I tried (NLLB-600M, Qwen 0.6–1.7B) made more errors than the baseline, even when its automatic score (chrF) was as high or higher. Numbers and abbreviations are spelled out before transliteration, and function words take their weak forms. The English version runs entirely in the browser, through a JavaScript port that matches the Python engine on every word tested. Next: a read-aloud study with real speakers, help that fades as you improve, and more native languages.',
+   tags:['Speech recognition','Phonetics','Machine translation'], link:'https://rachel-r-cy.github.io/mockuage/app/', linkText:'Try it online (English)'},
   {fig:'stock', cap:'Price trend with buy and sell signals.', title:'Lumen: AI-powered stock analysis', when:'Feb 2026 – now',
    text:'A full-stack web app where separate agents gather news, prices, technical indicators and earnings data, Claude reads the headlines, and a synthesis agent turns it all into one call from Strong Buy to Strong Sell.',
    tags:['Python','Flask','Claude API','numpy'], link:'https://lumeninvest.up.railway.app/about', linkText:'Visit Lumen', more:'projects/lumen.html'},
