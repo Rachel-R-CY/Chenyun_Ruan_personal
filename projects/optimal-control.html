@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optimal control · Chenyun Ruan</title>
+<link rel="icon" href="../cat-face.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="project.css">
+</head>
+<body>
+<header><div class="wrap bar"><a class="home" href="../index.html">Chenyun Ruan</a><a class="back" href="../index.html#research">← Back to home</a></div></header>
+
+<main class="wrap">
+<section class="intro">
+  <h1>Optimal control: from Pontryagin's principle to deep learning</h1>
+  <p class="meta">Directed reading · UC Irvine · Jan – Jun 2026 · Mentor: Jaaziel Lopez De La Luz</p>
+  <p class="lede">Two quarters working through L. C. Evans' notes <em>An Introduction to Mathematical Optimal Control Theory</em>. The reading produced a group presentation, a computational project, a talk, and an expository paper.</p>
+  <ul class="toc">
+    <li><a href="#m199">Winter: control theory</a></li>
+    <li><a href="rocket-railroad.html">Rocket railroad (MATLAB)</a></li>
+    <li><a href="#drp">Spring: PMP talk</a></li>
+    <li><a href="#paper">Paper</a></li>
+  </ul>
+</section>
+
+<figure>
+  <canvas class="px fig" data-f="rocket" width="80" height="50"></canvas>
+  <figcaption>Phase plane (position, velocity) of a time-optimal problem: full thrust one way, then full thrust the other, switching on the yellow curve.</figcaption>
+</figure>
+
+<h2 id="m199">Winter 2026: Mathematical Control Theory</h2>
+<p class="meta">Math 199 final presentation, Mar 2026 · with Mark Anthony Escandon Ortega, Kyle Spink, Ricky Sun, Mayank Hothur and Ivan Yu</p>
+<p>The first quarter covered linear systems <code>ẋ = Mx + Nα</code> with controls bounded in a cube, and the question of which starting points can be steered to the origin.</p>
+<ul>
+  <li><b>Reachable sets.</b> The set of states that can be steered to 0 is symmetric and convex, and it only grows with time.</li>
+  <li><b>Bang-bang principle.</b> Any state that can reach 0 by time t can do so with a control that is always at an extreme value (each component ±1). The proof uses the Krein–Milman theorem: the admissible controls form a convex set that is compact in the weak* topology, so it has an extreme point, and that point is a bang-bang control.</li>
+  <li><b>Controllability.</b> The system is controllable if and only if the matrix <code>G = [N, MN, …, Mⁿ⁻¹N]</code> has rank n.</li>
+  <li><b>Existence of an optimal control.</b> For a controllable system, the minimum time to reach the origin is actually attained.</li>
+</ul>
+<p>The application was the <a href="rocket-railroad.html">rocket railroad</a>: a cart with two rocket engines that has to stop at the origin as fast as possible. I solved it numerically in MATLAB and checked the answer against the theory.</p>
+
+<h2 id="drp">Spring 2026: Pontryagin's Maximum Principle</h2>
+<p class="meta">Talk at the UC Irvine Math Directed Reading Program, Jun 2026 · with Ricky Sun, Adithya Kumar and Mark Escandon</p>
+<p><b>Pontryagin Maximization Principle: General Version and Endpoint Conditions.</b> I opened the talk by setting up where the principle comes from:</p>
+<ul>
+  <li><b>Calculus of variations:</b> instead of optimizing a number, we optimize a whole curve x(t) that minimizes <code>I[x] = ∫₀ᵀ L(x, ẋ) dt</code> with fixed endpoints.</li>
+  <li><b>Euler–Lagrange and Hamilton:</b> the Euler–Lagrange equation is a necessary condition; introducing the momentum <code>p = ∇ᵥL</code> turns it into the first-order system <code>ẋ = ∇ₚH, ṗ = −∇ₓH</code>.</li>
+  <li><b>The control problem:</b> a state x(t) driven by a control α(t) through <code>ẋ = f(x, α)</code>, and a payoff <code>J(α) = ∫₀ᵀ r(x, α) dt + g(x(T))</code> to maximize.</li>
+</ul>
+<p>The rest of the group then stated the principle, compared endpoint conditions (fixed or free endpoint, fixed or free final time), and worked through a commodity-trading example: the optimal rule is to buy at the maximum rate while the price is below the final price and sell while it is above, switching whenever the two cross.</p>
+
+<h2 id="paper">Paper: From Calculus of Variations to Deep Learning</h2>
+<p class="meta">Expository paper, Jun 2026 · An Introduction to Pontryagin's Maximum Principle</p>
+<p>Optimal control studies how to steer a dynamical system as well as possible. The paper builds up to Pontryagin's Maximum Principle (PMP) step by step, then looks at a recent idea: training a neural network can itself be read as an optimal control problem.</p>
+<ol>
+  <li><b>Calculus of variations.</b> The Euler–Lagrange equation, the generalized momentum and the Hamiltonian system.</li>
+  <li><b>Constrained optimization.</b> Lagrange multipliers. In optimal control the state equation is the constraint, and the adjoint variable plays the role of an infinite-dimensional Lagrange multiplier.</li>
+  <li><b>Pontryagin's Maximum Principle.</b> For an optimal control there is an adjoint p(t) such that the state and adjoint follow Hamilton's equations, and the control maximizes the Hamiltonian at every instant:</li>
+</ol>
+<div class="eq">H(x, p, u) = p · f(x, u) + r(x, u)
+ẋ* = ∂H/∂p,   ṗ* = −∂H/∂x,   p*(T) = ∇g(x*(T))
+H(x*, p*, u*) = max over u ∈ U of H(x*, p*, u)</div>
+<ol start="4">
+  <li><b>Application to deep learning.</b> Following Li, Chen, Tai and E (2018), each training example flows through a controlled ODE whose control is the network's parameters. Writing out the PMP for this problem gives a system that has the same structure as a residual network: the state equation is forward propagation and the adjoint equation is backpropagation.</li>
+  <li><b>Conclusion.</b> Unlike gradient-based training, the Pontryagin view describes optimal parameters through a pointwise maximization of the Hamiltonian, which suggests other ways to think about optimization in deep networks.</li>
+</ol>
+<p class="note">Main references: L. C. Evans, <em>An Introduction to Mathematical Optimal Control Theory</em>; Q. Li, L. Chen, C. Tai and W. E, “Maximum Principle Based Algorithms for Deep Learning,” JMLR 2018; D. Liberzon, <em>Calculus of Variations and Optimal Control Theory</em>.</p>
+
+<nav class="next"><a href="../index.html#research">← All research</a><a href="rocket-railroad.html">Read the rocket railroad write-up →</a></nav>
+</main>
+<script src="../figs.js"></script>
+<script>drawFigs();</script>
+</body>
+</html>

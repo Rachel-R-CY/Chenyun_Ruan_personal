@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumen · Chenyun Ruan</title>
+<link rel="icon" href="../cat-face.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="project.css">
+</head>
+<body>
+<header><div class="wrap bar"><a class="home" href="../index.html">Chenyun Ruan</a><a class="back" href="../index.html#projects">← Back to home</a></div></header>
+
+<main class="wrap">
+<section class="intro">
+  <h1>Lumen: AI-powered stock analysis</h1>
+  <p class="meta">Personal project · Feb 2026 – now</p>
+  <p class="lede">Type in a stock ticker and Lumen gathers the news, prices, technical indicators and earnings data, has Claude read the headlines, and returns one clear call from Strong Buy to Strong Sell, with the reasoning behind it.</p>
+  <div class="links"><a href="https://lumeninvest.up.railway.app/about">Visit Lumen →</a></div>
+</section>
+
+<figure>
+  <canvas class="px fig" data-f="stock" width="80" height="50"></canvas>
+  <figcaption>Illustration: price trend with buy (green) and sell (red) signals.</figcaption>
+</figure>
+
+<h2>How it works</h2>
+<p>Each job is done by a separate agent, written as its own Python module. Five of them feed the analysis:</p>
+<ul>
+  <li><b>News agent:</b> pulls live headlines from NewsAPI and Yahoo Finance at the same time, filters for relevance and caches results for 10 minutes.</li>
+  <li><b>Price agent:</b> current price, today's change, volume, and where the price sits in its 52-week range (yfinance).</li>
+  <li><b>Quant agent:</b> computes technical indicators from 90 days of prices (RSI, MACD, Bollinger band position, VWAP, ATR and a fear/greed proxy) and feeds them to a small neural network that outputs one score from −1 (bearish) to +1 (bullish).</li>
+  <li><b>Analysis agent:</b> sends the headlines to Claude in one batch; each one comes back labeled bullish, bearish or neutral, with a confidence from 1 to 10 and a one-sentence reason. The output is validated before use.</li>
+  <li><b>Earnings agent:</b> next earnings date and its risk level, the last earnings surprise, the move expected from past earnings reactions, and the Wall Street analyst consensus.</li>
+</ul>
+<p>The <b>synthesis agent</b> then takes everything and asks Claude for a seven-level recommendation (Strong Buy, Buy, Weak Buy, Hold, Weak Sell, Sell, Strong Sell), together with a target price, stop loss, time horizon, risk level, and the bull and bear case.</p>
+
+<h3>The quant score</h3>
+<p>The neural network is a one-hidden-layer ReLU network written in numpy. It is inspired by Bossu, Crépey and Nguyen (2024), <em>Spanning Multi-Asset Payoffs With ReLUs</em>.</p>
+
+<h2>What you can do with it</h2>
+<ul>
+  <li><b>Analyze</b> a stock: the full recommendation, analyst consensus chart, 52-week range, and a news grid with the AI's sentiment on each article.</li>
+  <li><b>Paper-trade</b> with a simulated $100,000 portfolio. Position sizes follow the confidence score (inspired by the Kelly criterion), with a 12% trailing stop loss and at most 20% in any one stock. The app tracks P&amp;L, win rate and best and worst trades.</li>
+  <li><b>Discover</b> stocks from a plain-language interest such as “clean energy”: Claude suggests 5–8 tickers and Lumen runs a quick analysis on each.</li>
+  <li><b>Compare</b> two stocks side by side, with a written summary of which has stronger signals and why.</li>
+  <li>Keep a <b>watchlist</b> with price alerts.</li>
+</ul>
+
+<h2>Stack</h2>
+<dl class="facts">
+  <dt>Backend</dt><dd>Python, Flask</dd>
+  <dt>AI</dt><dd>Anthropic Claude API (Claude Haiku 4.5)</dd>
+  <dt>Market data</dt><dd>yfinance, NewsAPI, Yahoo Finance</dd>
+  <dt>Math / ML</dt><dd>numpy, ta (technical analysis)</dd>
+  <dt>Database</dt><dd>PostgreSQL in production, SQLite locally</dd>
+  <dt>Auth</dt><dd>Flask-Login, Flask-Bcrypt</dd>
+  <dt>Frontend</dt><dd>HTML, CSS, Chart.js</dd>
+  <dt>Hosting</dt><dd>Railway</dd>
+</dl>
+
+<p class="note">Lumen is a learning project. Its portfolio is simulated and its output is not investment advice.</p>
+
+<nav class="next"><a href="../index.html#projects">← All projects</a><a href="https://lumeninvest.up.railway.app/about">Visit Lumen →</a></nav>
+</main>
+<script src="../figs.js"></script>
+<script>drawFigs();</script>
+</body>
+</html>

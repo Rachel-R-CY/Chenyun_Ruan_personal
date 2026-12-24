@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extreme heat with ECOSTRESS · Chenyun Ruan</title>
+<link rel="icon" href="../cat-face.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="project.css">
+</head>
+<body>
+<header><div class="wrap bar"><a class="home" href="../index.html">Chenyun Ruan</a><a class="back" href="../index.html#research">← Back to home</a></div></header>
+
+<main class="wrap">
+<section class="intro">
+  <h1>Extreme heat analysis with NASA ECOSTRESS data</h1>
+  <p class="meta">E3 Environmental Health Lab, UC Irvine · Advisor: Prof. Jun Wu · Mar – Sep 2025</p>
+  <p class="lede">During the extreme heat event of July 30 – August 1, 2020, some neighborhoods of Riverside County got much hotter than others. We asked what explains the difference.</p>
+</section>
+
+<figure>
+  <canvas class="px fig" data-f="heat" width="80" height="50"></canvas>
+  <figcaption>Illustration only: land surface temperature by area, with cooler spots where there are trees. Not real data.</figcaption>
+</figure>
+
+<h2>Data</h2>
+<dl class="facts">
+  <dt>Temperature</dt><dd>Land surface temperature (LST) from NASA's ECOSTRESS instrument on the space station. The usable scene for the heat event is Aug 1, 2020, early afternoon; a scene from Aug 5, 2020 serves as a comparison day outside the event.</dd>
+  <dt>Unit</dt><dd>518 census tracts in Riverside County</dd>
+  <dt>Land</dt><dd>NLCD land cover, tree canopy and impervious surface</dd>
+  <dt>Buildings</dt><dd>Building footprints (density), plus building heights where available</dd>
+  <dt>People &amp; terrain</dt><dd>Population density and elevation</dd>
+</dl>
+
+<h2>My part</h2>
+<p>I worked in a small team: one teammate led the GIS analysis of temperature (hotspot and cluster analysis in ArcGIS Pro), and I was responsible for the <b>Local Climate Zone classification</b> and the <b>multivariable regression</b>.</p>
+
+<h3>Local Climate Zones</h3>
+<p>Local Climate Zones (LCZs) sort places into types such as compact low-rise, open low-rise, scattered trees or low plants, based on how built-up and how green they are. I assigned an LCZ to every tract:</p>
+<ul>
+  <li>first looked at greenery, building density and building height one variable at a time, then combined them;</li>
+  <li>used tree canopy rather than NDVI for the natural classes, because of its finer spatial resolution, and added a class for the scrub and shrub land that covers much of the county;</li>
+  <li>reworked the built classes because height data only exists for a few cities, and checked the result against NLCD land cover.</li>
+</ul>
+
+<h3>Regression</h3>
+<p>I modeled tract-level LST against tree canopy, building density, impervious surface, population density and elevation, comparing several sets of predictors (some of them overlap, so they can't all go in one model). Methods: linear regression, then random forest and generalized additive models (GAMs) in Python to allow for nonlinear effects.</p>
+
+<h2>Findings</h2>
+<ul>
+  <li><b>Trees matter most.</b> Across the models, tree canopy was the strongest cooling factor.</li>
+  <li>The natural zones with scattered trees were among the coolest places during the heat wave.</li>
+</ul>
+
+<h2>What made it hard</h2>
+<ul>
+  <li><b>Missing data.</b> Cloud cover and incomplete satellite tiles left many days of earlier heat events unusable, which is why the analysis centers on one good scene.</li>
+  <li><b>Tracts come in very different sizes.</b> Urban tracts are 1–2 km across, rural ones 10 km or more, so one average per tract can smooth over mountains and valleys. It also makes it tricky to choose distances for spatial clustering.</li>
+  <li><b>Incomplete building heights.</b> Height data covered only a few cities, so the classification had to rely more on density and land cover.</li>
+</ul>
+
+<p class="note">This is a lab project; the data, maps and detailed results belong to the lab and are not shown here.</p>
+
+<nav class="next"><a href="../index.html#research">← All research</a><a href="optimal-control.html">Next: Optimal control →</a></nav>
+</main>
+<script src="../figs.js"></script>
+<script>drawFigs();</script>
+</body>
+</html>

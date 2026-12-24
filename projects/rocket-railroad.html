@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rocket railroad · Chenyun Ruan</title>
+<link rel="icon" href="../cat-face.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="project.css">
+</head>
+<body>
+<header><div class="wrap bar"><a class="home" href="../index.html">Chenyun Ruan</a><a class="back" href="optimal-control.html">← Optimal control</a></div></header>
+
+<main class="wrap">
+<section class="intro">
+  <h1>Rocket railroad: time-optimal control</h1>
+  <p class="meta">Part of the <a href="optimal-control.html">optimal control directed reading</a> · Math 199, UC Irvine · Winter 2026 · MATLAB</p>
+  <p class="lede">A cart sits on a straight track with a rocket engine on each side. It starts somewhere on the track and has to come to rest exactly at the origin, as fast as possible. How should it fire its engines?</p>
+  <p>This was the application in our Math 199 presentation on <a href="optimal-control.html#m199">mathematical control theory</a>. The theory predicts the shape of the answer; I computed it numerically in MATLAB three ways and checked that they agree.</p>
+</section>
+
+<figure>
+  <canvas class="px fig" id="pp" width="160" height="100"></canvas>
+  <figcaption>Phase plane for a start at position 10, at rest (red). Blue: full thrust backwards. At the switch point (white) the cart reaches the switching curve (yellow), reverses thrust and glides to a stop at the origin (green).</figcaption>
+</figure>
+
+<h2>The model</h2>
+<p>With position q(t), velocity v(t) and thrust α(t), and taking the mass to be 1, Newton's law is <code>q̈ = α</code> with <code>|α| ≤ 1</code>. Written as a linear system in x = (q, v):</p>
+<div class="eq">ẋ = M x + N α,   M = [0 1; 0 0],   N = [0; 1]
+x(0) = (q₀, v₀)</div>
+<p><b>Controllable?</b> The controllability matrix <code>[N, MN] = [0 1; 1 0]</code> has determinant −1, so it has full rank and every starting state can be steered to the origin.</p>
+
+<h2>What the theory says</h2>
+<p>Pontryagin's maximum principle gives a nonzero vector h = (h₁, h₂) such that, at every time, the optimal thrust maximizes <code>(h₂ − t h₁) α</code> over |α| ≤ 1. So</p>
+<div class="eq">α*(t) = +1  if h₂ − t h₁ > 0
+α*(t) = −1  if h₂ − t h₁ < 0</div>
+<p>Because h₂ − t h₁ is a straight line in t, it changes sign at most once. The optimal control is <b>bang-bang</b>: full thrust one way, then full thrust the other way, with at most one switch. Never half throttle.</p>
+<p>For a cart starting at rest at q₀ ≥ 0, it first thrusts towards the origin (α = −1), then brakes (α = +1). Chaining the two solutions</p>
+<div class="eq">phase 1 (α = −1):  q(t) = −t²/2 + q₀,   v(t) = −t
+phase 2 (α = +1):  starts from (q(τ), v(τ)) and must end at (0, 0)</div>
+<p>gives the switching time <code>τ = √q₀</code>.</p>
+
+<h2>Three ways to compute it</h2>
+<p>A formula for τ won't exist in harder problems, so I also found it numerically with <code>ode45</code>, starting from q₀ = 10.</p>
+<h3>1. Plug in the formula</h3>
+<p>Integrate phase 1 up to τ = √10 ≈ 3.16 s, then hand the final state to phase 2 and plot the whole trajectory in the phase plane.</p>
+<h3>2. Shooting</h3>
+<p>Try 500 values of τ between 0.1 and 6. For each one, fire backwards until τ, then brake until the velocity returns to zero (an event function stops the solver there). Keep the τ whose stopping position is closest to the origin. Blindly “shooting” many times and seeing which shot lands on the target.</p>
+<h3>3. Reversing the flow</h3>
+<p>Instead of guessing, build a curve that is guaranteed to pass through the origin: start the braking phase <em>at</em> (0, 0) and run it backwards in time. Then run the first phase forwards from (10, 0) and find where the two curves cross, by interpolating both onto a common grid. The crossing is the switch point, and the time to reach it is τ.</p>
+<p>All three agree with τ = √q₀. By symmetry the braking phase takes as long as the first phase, so from q₀ = 10 the trip takes about 2 × 3.16 ≈ 6.3 s.</p>
+
+<nav class="next"><a href="optimal-control.html">← Back to Optimal control</a><a href="../index.html#research">Home</a></nav>
+</main>
+<script>
+{
+  const c = document.getElementById('pp').getContext('2d');
+  const W = 160, H = 100, ox = 24, oy = 50, sx = 11, sy = 12;
+  const P = (q, v, col) => { const X = Math.round(ox + q * sx), Y = Math.round(oy - v * sy); if (X >= 0 && X < W && Y >= 0 && Y < H) { c.fillStyle = col; c.fillRect(X, Y, 1, 1); } };
+  c.fillStyle = '#3a4675'; c.fillRect(0, oy, W, 1); c.fillRect(ox, 0, 1, H);
+  for (let v = -4; v <= 4; v += 0.005) P(v > 0 ? -v * v / 2 : v * v / 2, v, '#ffd27a');
+  const q0 = 10, tau = Math.sqrt(q0);
+  for (let t = 0; t <= tau; t += 0.002) P(q0 - t * t / 2, -t, '#7fd0ff');
+  for (let t = 0; t <= tau; t += 0.002) P(q0 / 2 - tau * t + t * t / 2, -tau + t, '#7fd0ff');
+  const dot = (q, v, col) => { c.fillStyle = col; c.fillRect(Math.round(ox + q * sx) - 1, Math.round(oy - v * sy) - 1, 3, 3); };
+  dot(q0, 0, '#ff6a5c'); dot(q0 / 2, -tau, '#ffffff'); dot(0, 0, '#5fd068');
+}
+</script>
+</body>
+</html>
